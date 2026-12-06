@@ -42,7 +42,7 @@ const ORG = {
   jgz:["Jeugdgezondheidszorg van de GGD","Tot 4 jaar het consultatiebureau, daarna de jeugdarts en jeugdverpleegkundige van de GGD. Gratis. Kijkt naar groei en ontwikkeling.","Als je wilt dat iemand naar de hele ontwikkeling kijkt. Ze werken vaak samen met school."],
   wijk:["Wijkteam of gemeente","Regelt hulp thuis, zoals opvoedhulp of jeugdhulp.","Als het vooral thuis zwaar is, of je hulp naast school nodig hebt."],
   onderzoeker:["Wie het onderzoek deed","De psycholoog, orthopedagoog of arts die het verslag schreef.","Als je de uitslag niet snapt of wilt weten wat school ermee moet."],
-  swv:["Samenwerkingsverband passend onderwijs","Regelt samen met scholen in jouw regio de extra hulp, en beslist over een plek in speciaal basisonderwijs of speciaal onderwijs.","Als de school meer hulp nodig heeft dan ze zelf kan geven."],
+  swv:["Samenwerkingsverband passend onderwijs","Regelt samen met de scholen in jouw regio de extra hulp. Beslist ook of je kind naar speciaal basisonderwijs of speciaal onderwijs mag.","Als de school meer hulp nodig heeft dan ze zelf kan geven."],
   ojs:["Ouder- en jeugdsteunpunt","Gratis en hoort niet bij de school. Luistert, denkt mee en kan mee naar een gesprek.","Je mag altijd bellen, ook al vroeg."],
   consulent:["Onderwijsconsulent","Gratis en landelijk. Een van de laatste stappen. Helpt als je de stappen hiervoor hebt gezet, en jij en school er samen echt niet uitkomen.","Als gesprekken met leerkracht, intern begeleider en steunpunt niet hebben geholpen."],
   klacht:["Klacht of geschil","Klachtenregeling van de school, of de landelijke geschillencommissie.","Als laatste stap, als niets anders werkt."]
@@ -100,7 +100,7 @@ const STRONG_SUG=["Behulpzaam","Grappig","Creatief","Doorzetter","Lief voor dier
 
 /* ---------- Trainingen voor je kind ---------- */
 const TRAIN=[
-  ["Rots en Water","weerbaarheid",["gedrag"],"Een training waarin kinderen met spel en bewegen leren stevig te staan (rots) en ook mee te bewegen en te praten (water).","Kinderen die snel boos worden, gepest worden, of zich klein maken.","Je kind leert grenzen aangeven, rustig blijven en voor zichzelf opkomen."],
+  ["Rots en Water","weerbaarheid",["gedrag"],"Een training met spel en bewegen. Kinderen leren stevig te staan, als een rots. En ze leren mee te bewegen en te praten, als water.","Kinderen die snel boos worden, gepest worden, of zich klein maken.","Je kind leert grenzen aangeven, rustig blijven en voor zichzelf opkomen."],
   ["Assertiever worden","weerbaarheid",["gedrag","praten"],"Een training om te leren zeggen wat je wilt en wat je niet wilt, op een rustige manier.","Kinderen die stil zijn, snel ja zeggen, of niet durven te vragen.","Je kind oefent met zinnen als: stop, dat wil ik niet. Of: mag ik iets vragen?"],
   ["Sociale vaardigheden","samen",["gedrag","praten"],"In een klein groepje oefenen hoe je met anderen omgaat: samen spelen, beurten nemen, een ruzie oplossen.","Kinderen die moeilijk vriendjes maken of vaak botsen.","Je kind oefent in kleine stappen. Ouders krijgen vaak tips voor thuis."],
   ["Faalangst","gevoel",["leren","gedrag"],"Een training voor kinderen die heel bang zijn om fouten te maken.","Kinderen die dichtklappen bij toetsen of opdrachten niet durven te beginnen.","Je kind leert anders naar fouten kijken en zich te ontspannen."],
@@ -129,7 +129,7 @@ const HB=[
 
 /* ---------- Onderwerpen ---------- */
 const TOPICS=[
-  ["ADHD","Aandachtstekortstoornis met hyperactiviteit","Een kind heeft veel moeite om de aandacht erbij te houden, is erg beweeglijk en doet dingen snel zonder na te denken.",
+  ["ADHD","Aandachtstekortstoornis met hyperactiviteit","Een kind kan de aandacht moeilijk ergens bij houden. Het beweegt veel en doet dingen snel, zonder na te denken.",
    "Snel afgeleid, niet stil kunnen zitten, door anderen heen praten, spullen kwijt, veel ruzie of boosheid.",
    ["Hoe gaat het met de aandacht en het stilzitten in de klas?","Wat helpt al in de klas, bijvoorbeeld een vaste plek of korte opdrachten?","Is het zinvol om dit verder te laten onderzoeken?"],
    "Onderzoek gebeurt door een psycholoog of kinderpsychiater, met een verwijzing van huisarts, jeugdarts of wijkteam. Over medicijnen beslist alleen een arts, samen met jou.",["train","zorg"]],
@@ -157,8 +157,8 @@ const TOPICS=[
    "Laat of weinig praten, korte zinnen, moeite met woorden vinden, anderen niet goed begrijpen, gefrustreerd raken.",
    ["Begrijpt mijn kind de uitleg in de klas?","Kan er een logopedist meekijken?","Wat doet de school als het praten achterblijft?"],
    "Een logopedist is vaak de eerste stap. Onderzoek naar een taalontwikkelingsstoornis gebeurt bij een audiologisch centrum, met een verwijzing van de huisarts of jeugdarts. Daarna kan school extra begeleiding krijgen.",["zorg"]],
-  ["Trauma","Na een heftige gebeurtenis","Soms maakt een kind iets mee dat te groot is om te verwerken. Bijvoorbeeld een ongeluk, een ziekenhuisopname, een overlijden, een scheiding met veel ruzie, geweld, of een vlucht uit een ander land. Het kind kan daarna anders worden.",
-   "Slecht slapen of nachtmerries, snel schrikken, bang zijn, boos of juist heel stil, terugvallen in gedrag (weer bedplassen), niet meer naar school willen.",
+  ["Trauma","Na een heftige gebeurtenis","Soms maakt een kind iets mee dat te groot is om te verwerken. Bijvoorbeeld een ongeluk, in het ziekenhuis liggen of iemand die overlijdt. Of een scheiding met veel ruzie, geweld, of vluchten uit een ander land. Het kind kan daarna anders worden.",
+   "Slecht slapen of nachtmerries. Snel schrikken of bang zijn. Boos, of juist heel stil. Weer in bed plassen. Niet meer naar school willen.",
    ["Ziet u verandering bij mijn kind sinds die gebeurtenis?","Kan mijn kind op school bij iemand terecht als het even niet gaat?","Wie houdt contact met ons, zodat we elkaar op de hoogte houden?"],
    "Praat met de huisarts, de jeugdverpleegkundige of het wijkteam. Zij kunnen doorverwijzen naar een psycholoog die gespecialiseerd is in trauma bij kinderen. Voor kinderen betaalt de gemeente. Ging het om een misdrijf of een verkeersongeluk? Slachtofferhulp Nederland helpt gratis, ook kinderen en ouders: 0900 0101.",["zorg"],
    {step1:"Eerst rust en veiligheid, dan praten","step1t":"Je kind heeft vooral rust, voorspelbaarheid en een veilige volwassene nodig. Vertel de leerkracht of intern begeleider wat er is gebeurd, zodat school rekening kan houden met je kind. Je hoeft niet alles te vertellen.",
@@ -179,7 +179,7 @@ const CONTACT={
   kt:{tel:"0800 0432",hours:"voor kinderen, gratis, elke dag van 11.00 tot 21.00 uur. Ook chatten",web:"https://www.kindertelefoon.nl/"}
 };
 
-/* ---------- Help mij een gesprek: vragen per persoon ---------- */
+/* ---------- Gesprek voorbereiden: vragen per persoon ---------- */
 const GQ = {
   leerkracht:["Hoe gaat het in de klas en in de pauze?","Wat ziet u dat ik thuis niet zie?","Wat kunnen we de komende weken allebei doen?","Wanneer praten we weer?"],
   ib:["Wat ziet u in de klas?","Welke extra hulp kan de school geven?","Wie doet wat, en vanaf wanneer?","Is een onderzoek nodig? Wie regelt dat?","Mag ik iemand van het steunpunt meenemen?"],
@@ -187,7 +187,7 @@ const GQ = {
   huisarts:["Kan het iets lichamelijks zijn, zoals gehoor?","Heeft u een praktijkondersteuner voor kinderen?","Moet mijn kind naar een logopedist of andere specialist?","Wat kan ik thuis bijhouden?","Mag ik uw advies delen met school?"]
 };
 
-/* ---------- Namen bij Help mij een gesprek ---------- */
+/* ---------- Namen bij Gesprek voorbereiden ---------- */
 const WHO = {leerkracht:"Leerkracht",ib:"Intern begeleider",directeur:"Directeur",huisarts:"Huisarts"};
 
 /* ---------- Brief: aan wie, en de aanhef ---------- */

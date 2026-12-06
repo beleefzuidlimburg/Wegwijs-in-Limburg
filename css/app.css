@@ -463,3 +463,20 @@ body{overscroll-behavior:none}
 .appbar{padding-top:calc(16px + env(safe-area-inset-top,0px))}
 .nav{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 @media (min-width:601px){.screen{box-shadow:0 0 0 1px var(--line)}}
+.appbar{min-height:66px;box-sizing:border-box}
+
+/* ---------- makkelijk lezen ---------- */
+.appbar .aa{border:0;background:var(--paper);box-shadow:0 0 0 1px var(--line);border-radius:999px;min-width:44px;height:40px;font:700 17px/1 var(--f-head);color:var(--ink);cursor:pointer;margin-left:auto;margin-right:6px}
+.appbar .aa + .speak{margin-left:0}
+.leesp{background:var(--paper);border-radius:18px;box-shadow:0 0 0 2px #c9501c;padding:16px;display:flex;flex-direction:column;gap:10px;flex:none}
+.leesp .seg{display:grid;grid-template-columns:repeat(3,1fr)}
+.leesr{display:flex;gap:10px;align-items:center;font-size:16px}
+.leesr input{width:22px;height:22px;accent-color:#c9501c}
+.lees-groot .body{zoom:1.15}
+.lees-xgroot .body{zoom:1.3}
+.lees-ruim .body p,.lees-ruim .body li,.lees-ruim .body small,.lees-ruim .body .in{line-height:1.8;letter-spacing:.02em;word-spacing:.12em}
+.leesblok{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;border:0;background:#efe9fb;color:#4b3aa8;font:700 14px/1 var(--f-body);padding:8px 12px;border-radius:999px;cursor:pointer}
+button.woord{all:unset;cursor:pointer;color:inherit;font:inherit;border-bottom:2px dotted #c9501c}
+.appbar .ttl{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
+.uitleg{display:block;font-weight:400;margin:6px 0;padding:10px 12px;background:#fff4e8;border-left:4px solid #c9501c;border-radius:10px;font-size:15px;line-height:1.5;color:var(--ink)}
+.uitleg .leesblok{margin-top:6px;display:flex}

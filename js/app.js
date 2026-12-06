@@ -96,7 +96,7 @@ const TAB_OF = {afdruk:"dossier",huiswerk:"huiswerk",notes:"dossier",media:"doss
 const ROOT = ["start","route","dossier","huiswerk"];
 function title(){
   if(S.view==="flow") return ["","Vertel het","Even op een rij","Jouw mogelijke route","Wat wil je nu doen?"][S.step];
-  return {afdruk:"Delen of afdrukken",start:"Wegwijs in Limburg",route:"Mijn route",regio:"Hulp in mijn regio",rechten:"Mijn rechten",school:"Hoe werkt school?",gezond:"Gezondheid en school",testen:"Onderzoeken uitgelegd",train:"Trainingen",zorg:"Hulp dichtbij",hb:"Hoogbegaafdheid",topics:"Onderwerpen",geld:"Wie betaalt wat?",jb:"Jeugdbescherming",schoolhulp:"Samen met school",dag:"Dagcheck",sterk:"Sterke kanten",media:"Foto's en filmpjes",notes:"Mijn aantekeningen",aanmelden:"Aanmelden op school",huiswerk:"Leren thuis",dossier:"Mijn dossier",gesprek:"Help mij een gesprek",brief:"Brief opstellen",privacy:"Jouw gegevens",samen:"Ervaringen",deel:"Deel je ervaring"}[S.view];
+  return {afdruk:"Delen of afdrukken",start:"Wegwijs in Limburg",route:"Mijn route",regio:"Hulp in mijn regio",rechten:"Mijn rechten",school:"Hoe werkt school?",gezond:"Gezondheid en school",testen:"Onderzoeken uitgelegd",train:"Trainingen",zorg:"Hulp dichtbij",hb:"Hoogbegaafdheid",topics:"Onderwerpen",geld:"Wie betaalt wat?",jb:"Jeugdbescherming",schoolhulp:"Samen met school",dag:"Dagcheck",sterk:"Sterke kanten",media:"Foto's en filmpjes",notes:"Mijn aantekeningen",aanmelden:"Aanmelden op school",huiswerk:"Leren thuis",dossier:"Mijn dossier",gesprek:"Gesprek voorbereiden",brief:"Brief opstellen",privacy:"Jouw gegevens",samen:"Ervaringen",deel:"Deel je ervaring"}[S.view];
 }
 
 function goAlias(v){if(v==="dag"||v==="sterk"){S.dt2=v;return "dossier"}if(v==="media"){S.dt2="notes";return "dossier"}return v}
@@ -430,7 +430,7 @@ function vStart(){
   ${S.a.cat&&S.a.cat!=="geld"?`<button class="row" data-jump="flow:3"><span><b>Verder met je route</b><small>${esc(catName(S.a.cat))}</small></span><span>›</span></button>`:""}
   <div class="card tip"><span class="tiplbl">Tip voor vandaag</span><p>${tipToday()}</p></div>
   <div class="card"><h3>Liever eerst met iemand praten?</h3><p>Het ouder- en jeugdsteunpunt in jouw regio luistert gratis. Het hoort niet bij de school.</p><button class="ghost" style="margin-top:10px" data-go="regio">Vind jouw steunpunt</button></div>
-  <button class="row" data-go="zorg"><span><b>Waar kun je aankloppen?</b><small>Ook buiten de huisarts: GGD, wijkteam, logopedist, kindercoach</small></span><span>›</span></button>
+  <button class="row" data-go="zorg"><span><b>Waar vind je hulp?</b><small>Ook buiten de huisarts: GGD, wijkteam, logopedist, kindercoach</small></span><span>›</span></button>
   <p class="sheet-note">ⓘ Wegwijs in Limburg stelt geen diagnose en geeft geen medisch advies. We helpen je de weg te vinden.</p>
   <p class="muted" style="text-align:center;font-size:13px;margin:18px 0 6px">© 2026 T B. Alle rechten voorbehouden.</p>`;
 }
@@ -455,13 +455,13 @@ function vFlow(){
   if(S.step===3) return `${stepsBar()}${routeList(true)}`;
   return `${stepsBar()}
     <p style="margin:0">Kies wat je nu wilt doen. Je kunt later altijd terugkomen.</p>
-    <button class="big" data-go="gesprek"><span class="ic">✎</span><span>Help mij een gesprek<small>Vragen en gesprekspunten voorbereiden</small></span></button>
-    <button class="big" data-go="brief"><span class="ic">✉</span><span>Schrijf een brief<small>Een verzoek om ondersteuning, al ingevuld</small></span></button>
-    <button class="big" data-jump="dossier:verhaal"><span class="ic">≡</span><span>Maak mijn verhaal<small>Alles op één bladzijde voor een hulpverlener</small></span></button>
+    <button class="big" data-go="gesprek"><span class="ic">✎</span><span>Gesprek voorbereiden<small>Welke vragen wil je stellen? Wat neem je mee?</small></span></button>
+    <button class="big" data-go="brief"><span class="ic">✉</span><span>Schrijf een brief<small>Vraag om hulp. De brief is al voor je ingevuld.</small></span></button>
+    <button class="big" data-jump="dossier:verhaal"><span class="ic">≡</span><span>Zet je verhaal op papier<small>Alles op één bladzijde, handig voor een hulpverlener</small></span></button>
     ${["onderzoek","leren","gedrag","praten"].includes(a.cat)?`<button class="big" data-go="topics"><span class="ic">i</span><span>Lees over ADHD, autisme, dyslexie en meer<small>En wat je de leerkracht kunt vragen</small></span></button>`:""}
     ${["leren","gedrag"].includes(a.cat)?`<button class="big" data-go="hb"><span class="ic">✦</span><span>Is je kind juist heel slim?<small>Over hoogbegaafdheid en ontwikkelingsvoorsprong</small></span></button>`:""}
     ${["gedrag","praten","leren"].includes(a.cat)?`<button class="big" data-go="train"><span class="ic">↑</span><span>Bekijk trainingen voor je kind<small>Weerbaar worden, sociale vaardigheden, faalangst</small></span></button>`:""}
-    <button class="big" data-jump="dossier:geprobeerd"><span class="ic">↺</span><span>Zet bij Wat is al geprobeerd?<small>Houd bij wie wat heeft gedaan</small></span></button>`;
+    <button class="big" data-jump="dossier:geprobeerd"><span class="ic">↺</span><span>Schrijf op wat je al geprobeerd hebt<small>Houd bij wie wat heeft gedaan</small></span></button>`;
 }
 function routeList(inFlow){
   const a=S.a; const r=ROUTES[a.cat];
@@ -470,7 +470,7 @@ function routeList(inFlow){
   const allBefore=i=>r.slice(0,i).every(x=>asked.includes(x));
   const nd=r.filter(x=>asked.includes(x)).length;
   return `<div class="voortgang"><div><b>${nd?"Goed bezig! ":""}Je bent op weg</b><small>${nd?nd+" van de "+r.length+" stappen gedaan":"Je eerste stap staat hieronder klaar"}</small></div><div class="vbar"><i style="width:${Math.max(6,Math.round(nd/r.length*100))}%"></i></div></div><div class="note">Route bij <b>${esc(catName(a.cat))}</b>. Dit is een leerweg: je gaat stap voor stap. Begin bij de eerste stap. Schrijf na elke stap op wat er is gezegd en afgesproken.</div>
-  <div class="list">${r.map((k,i)=>{const [t,d,w]=ORG[k];const done=asked.includes(k);const later=here>=0&&i>here;return `<div class="rc${done?" done":""}${i===here?" here":""}${later?" later":""}"><div class="n">${done?"✓":i+1}</div><div>${i===here?'<div class="tag">Begin hier</div>':done?'<div class="tag" style="color:var(--check)">Gedaan</div>':later?'<div class="tag" style="color:var(--soft)">Komt later</div>':""}<h4>${t}</h4>${(later||done)?`<details><summary class="muted">Lees wat dit is</summary><p>${d}</p><p class="when">Wanneer: ${w}</p></details>`:`<p>${d}</p><p class="when">Wanneer: ${w}</p>`}${reqList(k)}${!later?(S.reqFor===k?reqForm(k):`<button class="chip" style="margin-top:10px" data-reqfor="${k}">+ Ik heb iets aangevraagd</button>`):""}${i===here?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="ghost" data-stepdone="${k}">Deze stap heb ik gedaan</button>${i>0&&asked.includes(r[i-1])?`<button class="chip" data-stepundo="${r[i-1]}">↩ Stap terug</button>`:""}</div>`:""}${done?`<button class="chip" style="margin-top:8px" data-stepundo="${k}">↩ Toch nog niet gedaan</button>`:""}${k==="consulent"?(allBefore(i)?`<div class="say" style="margin-top:10px;font-style:normal"><b>Goed om te weten</b>School legt alles vast: gesprekken, afspraken en het plan voor je kind (groeidocument of ontwikkelingsperspectief). Vraag die stukken op en neem je eigen dossier mee.</div>${cBlock("oc")}`:`<div class="say" style="margin-top:10px;font-style:normal"><b>Bel niet meteen</b>Zet eerst de stappen hierboven. School legt alles vast: gesprekken, afspraken en het plan voor je kind (groeidocument of ontwikkelingsperspectief). Houd zelf ook alles bij in Mijn dossier. Dat heb je bij deze stap nodig.</div><details style="margin-top:8px"><summary class="muted">Toch het nummer bekijken</summary>${cBlock("oc")}</details>`):""}${["poh","psy","jgz","wijk","logo","ergo","huisarts"].includes(k)?`<p><a href="#" data-go="zorg">Waar kun je aankloppen?</a></p>`:""}${k==="ojs"?(S.school?`<p><a href="#" data-go="regio">Jouw steunpunt${S.school.s?": "+esc(SWV[S.school.s]?.name||""):""}</a></p>`:`<p><a href="#" data-go="regio">Zoek jouw steunpunt</a></p>`):""}</div></div>`}).join("")}</div>`;
+  <div class="list">${r.map((k,i)=>{const [t,d,w]=ORG[k];const done=asked.includes(k);const later=here>=0&&i>here;return `<div class="rc${done?" done":""}${i===here?" here":""}${later?" later":""}"><div class="n">${done?"✓":i+1}</div><div>${i===here?'<div class="tag">Begin hier</div>':done?'<div class="tag" style="color:var(--check)">Gedaan</div>':later?'<div class="tag" style="color:var(--soft)">Komt later</div>':""}<h4>${t}</h4>${(later||done)?`<details><summary class="muted">Lees wat dit is</summary><p>${d}</p><p class="when">Wanneer: ${w}</p></details>`:`<p>${d}</p><p class="when">Wanneer: ${w}</p>`}${reqList(k)}${!later?(S.reqFor===k?reqForm(k):`<button class="chip" style="margin-top:10px" data-reqfor="${k}">+ Ik heb iets aangevraagd</button>`):""}${i===here?`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="ghost" data-stepdone="${k}">Deze stap heb ik gedaan</button>${i>0&&asked.includes(r[i-1])?`<button class="chip" data-stepundo="${r[i-1]}">↩ Stap terug</button>`:""}</div>`:""}${done?`<button class="chip" style="margin-top:8px" data-stepundo="${k}">↩ Toch nog niet gedaan</button>`:""}${k==="consulent"?(allBefore(i)?`<div class="say" style="margin-top:10px;font-style:normal"><b>Goed om te weten</b>School legt alles vast: gesprekken, afspraken en het plan voor je kind (groeidocument of ontwikkelingsperspectief). Vraag die stukken op en neem je eigen dossier mee.</div>${cBlock("oc")}`:`<div class="say" style="margin-top:10px;font-style:normal"><b>Bel niet meteen</b>Zet eerst de stappen hierboven. School legt alles vast: gesprekken, afspraken en het plan voor je kind (groeidocument of ontwikkelingsperspectief). Houd zelf ook alles bij in Mijn dossier. Dat heb je bij deze stap nodig.</div><details style="margin-top:8px"><summary class="muted">Toch het nummer bekijken</summary>${cBlock("oc")}</details>`):""}${["poh","psy","jgz","wijk","logo","ergo","huisarts"].includes(k)?`<p><a href="#" data-go="zorg">Waar vind je hulp?</a></p>`:""}${k==="ojs"?(S.school?`<p><a href="#" data-go="regio">Jouw steunpunt${S.school.s?": "+esc(SWV[S.school.s]?.name||""):""}</a></p>`:`<p><a href="#" data-go="regio">Zoek jouw steunpunt</a></p>`):""}</div></div>`}).join("")}</div>`;
 }
 function vRoute(){
   return `
@@ -479,14 +479,14 @@ function vRoute(){
   <h3>Meer weten</h3>
   <div class="card"><h3>Hulp en rechten</h3><div class="list" style="margin-top:8px">
     <button class="row" data-go="regio"><span><b>Hulp in mijn regio</b><small>School, stichting en steunpunt</small></span><span>›</span></button>
-    <button class="row" data-go="zorg"><span><b>Waar kun je aankloppen?</b><small>GGD, wijkteam, huisarts, logopedist</small></span><span>›</span></button>
+    <button class="row" data-go="zorg"><span><b>Waar vind je hulp?</b><small>GGD, wijkteam, huisarts, logopedist</small></span><span>›</span></button>
     <button class="row" data-go="rechten"><span><b>Mijn rechten</b><small>Wat de school moet doen, en wat jij mag</small></span><span>›</span></button>
     <button class="row" data-go="school"><span><b>Hoe werkt school?</b><small>Schoolgids, wat je kind leert, het dossier en privacy</small></span><span>›</span></button>
     <button class="row" data-go="gezond"><span><b>Gezondheid en school</b><small>Allergie, astma, suikerziekte, eten, en als jij zelf ziek bent</small></span><span>›</span></button>
     <button class="row" data-go="schoolhulp"><span><b>Samen met school</b><small>Ouder, school en kind samen</small></span><span>›</span></button>
     <button class="row" data-go="jb"><span><b>Als jeugdbescherming meekijkt</b><small>Veilig Thuis, Raad, toezicht</small></span><span>›</span></button></div></div>
   <div class="card"><h3>Over je kind</h3><div class="list" style="margin-top:8px">
-    <button class="row" data-go="topics"><span><b>ADHD, autisme, dyslexie en meer</b><small>Wat het is en wat je de leerkracht vraagt</small></span><span>›</span></button>
+    <button class="row" data-go="topics"><span><b>ADHD, autisme, dyslexie en meer</b><small>Wat het is, en wat je de leerkracht kunt vragen</small></span><span>›</span></button>
     <button class="row" data-go="hb"><span><b>Hoogbegaafdheid</b><small>Uitleg en hulp in Limburg</small></span><span>›</span></button>
     <button class="row" data-go="testen"><span><b>Onderzoeken uitgelegd</b><small>Wat een uitslag wel en niet zegt</small></span><span>›</span></button>
     <button class="row" data-go="train"><span><b>Trainingen voor je kind</b><small>Weerbaar worden, faalangst</small></span><span>›</span></button></div></div>`;
@@ -519,10 +519,10 @@ function vRegio(){
 }
 function vRechten(){
   const R=[
-    ["De school heeft een zorgplicht","Heeft je kind extra ondersteuning nodig? Dan moet de school zorgen voor passende ondersteuning of een passende plek. Kan de school het zelf niet, dan zoekt ze samen met jou een school die het wel kan."],
+    ["De school heeft een zorgplicht","Heeft je kind extra ondersteuning nodig? Dan moet de school zorgen voor passende ondersteuning of een passende plek. Kan de school het zelf niet? Dan zoekt school samen met jou een school die het wel kan."],
     ["Je hoeft het niet alleen uit te zoeken","Zegt de school dat er geen mogelijkheden zijn? Dan moet de school samen met het samenwerkingsverband verder zoeken. Vraag om de uitleg op papier."],
     ["Je mag meepraten","Krijgt je kind veel extra hulp, dan maakt school een plan. School bespreekt dat plan met jou. Ook je kind mag zeggen wat het ervan vindt."],
-    ["Je mag het dossier inzien","Je mag vragen wat de school over je kind heeft opgeschreven, en vragen om iets te verbeteren als het niet klopt."],
+    ["Je mag het dossier inzien","Je mag vragen wat school over je kind heeft opgeschreven. Klopt er iets niet? Dan mag je vragen om het te verbeteren."],
     ["In de schoolgids staat wat de school kan","Elke school schrijft op welke extra hulp ze kan geven."],
     ["Speciaal basisonderwijs of speciaal onderwijs","Heeft je kind meer nodig dan een gewone basisschool kan geven? Dan kan een school voor speciaal basisonderwijs of speciaal onderwijs passen. Daarvoor is een toelaatbaarheidsverklaring nodig. De school vraagt die samen met jou aan bij het samenwerkingsverband."],
     ["Kom je er samen niet uit?","Stap voor stap: eerst opnieuw met de leerkracht en de intern begeleider, dan het ouder- en jeugdsteunpunt. Pas daarna een onderwijsconsulent (gratis). Als laatste de landelijke geschillencommissie. Houd bij elke stap bij wat er is gezegd en afgesproken."]
@@ -535,9 +535,9 @@ function vGezond(){
   const D=[
     ["Afspraken maken met school",[
       "Heeft je kind een ziekte of aandoening waar school rekening mee moet houden? Vertel het de leerkracht. Je hoeft niet alles te vertellen, wel wat school moet weten.",
-      "Maak samen afspraken en zet ze op papier: wat moet school weten, wat moet school doen, en wie bel je als er iets is.",
+      "Maak samen afspraken en zet ze op papier. Wat moet school weten? Wat moet school doen? Wie bel je als er iets is?",
       "Elke school heeft regels over medicijnen en medische handelingen. Dat heet een protocol. Vraag ernaar. Meestal moet je schriftelijk toestemming geven.",
-      "Een leerkracht mag een medische handeling, zoals een prik geven, alleen doen als een arts of verpleegkundige het heeft uitgelegd en de leerkracht zich er bekwaam voor voelt. Een leerkracht mag ook nee zeggen. Zoek dan samen een andere oplossing.",
+      "Een leerkracht mag een medische handeling doen, zoals een prik geven. Maar alleen als een arts of verpleegkundige het heeft uitgelegd. En als de leerkracht zich er zeker genoeg voor voelt. Een leerkracht mag ook nee zeggen. Zoek dan samen een andere oplossing.",
       "In een noodgeval helpt iedereen zo goed als hij kan, en belt 112.",
       "Denk ook aan schoolreisjes, kamp, gym en traktaties. Bespreek ze vooraf."]],
     ["Allergie",[
@@ -556,7 +556,7 @@ function vGezond(){
     ["Moeite met eten",[
       "Sommige kinderen eten heel weinig, of maar een paar dingen. Soms is dat meer dan kieskeurig zijn. Een kind kan bijvoorbeeld bang zijn om te eten.",
       "Maak je je zorgen? Ga naar de huisarts of de jeugdarts. Die kijken wat er aan de hand is, en verwijzen als het nodig is.",
-      "Vertel de leerkracht wat helpt bij het eten op school. Spreek bijvoorbeeld af dat je kind niet gedwongen wordt om te eten, en dat school vertelt hoe het ging.",
+      "Vertel de leerkracht wat helpt bij het eten op school. Spreek bijvoorbeeld af dat je kind niet hoeft te eten als het niet wil. En dat school vertelt hoe het ging.",
       "Behandeling voor kinderen betaalt de gemeente of de zorgverzekering. Vraag het aan de huisarts."]],
     ["Als jij zelf ziek bent, of het zwaar hebt",[
       "Ben jij als ouder ziek, of gaat het niet goed met je? Dat heeft ook invloed op je kind. Je mag het met de leerkracht delen. Dan kan school rekening houden met je kind.",
@@ -577,7 +577,7 @@ function vSchool(){
       "Vanaf de eerste schooldag van de maand nadat je kind 5 jaar wordt, moet je kind naar school. Dat heet leerplicht.",
       "Zit je kind nog niet op school? Bij Aanmelden op school rekent de app de data voor je uit."],["aanmelden","Aanmelden op school"]],
     ["De schoolgids",[
-      "Elke school heeft een schoolgids. Daarin staat hoe de school werkt: de regels, de vakanties, hoe de school toetst, en welke extra hulp de school kan geven.",
+      "Elke school heeft een schoolgids. Daarin staat hoe de school werkt. Bijvoorbeeld de regels, de vakanties, de toetsen en welke extra hulp de school kan geven.",
       "Je vindt de schoolgids meestal op de website van de school. Je kunt hem ook op school vragen.",
       "Elke school heeft ook een schoolondersteuningsprofiel. Daarin staat welke extra ondersteuning de school kan geven."]],
     ["Wat leert je kind op school?",[
@@ -617,7 +617,7 @@ function vSchool(){
     ["Delen met hulpverleners",[
       "School mag niet zomaar over je kind praten met hulpverleners, zoals een psycholoog of het wijkteam. Daar is jouw toestemming voor nodig. Vraag of school dat op papier vastlegt.",
       "Je mag altijd vragen: wat delen jullie, met wie, en waarom?",
-      "Alleen als school zich zorgen maakt over de veiligheid van je kind, mag school zonder toestemming advies vragen bij Veilig Thuis."]],
+      "Maakt school zich zorgen over de veiligheid van je kind? Alleen dan mag school zonder jouw toestemming advies vragen bij Veilig Thuis."]],
     ["Blijven zitten of een groep overslaan",[
       "Of je kind een jaar overdoet of een groep overslaat, beslist de school. Daar zijn geen wettelijke regels voor. Hoe de school dat doet, staat in de schoolgids.",
       "School moet dit wel met jou bespreken. Vraag: waarom denkt u dat dit goed is voor mijn kind? Wat gebeurt er anders in het nieuwe jaar? Een jaar overdoen helpt alleen als je kind dan ook andere hulp krijgt.",
@@ -631,20 +631,20 @@ function vSchool(){
     ["Net in Nederland: de taalklas",[
       "Komt je kind uit een ander land en spreekt het nog weinig Nederlands? Dan gaat het vaak eerst naar een taalklas of taalschool. Daar leert het in ongeveer een jaar Nederlands.",
       "Daarna gaat je kind naar een gewone basisschool. Vraag de nieuwe school welke extra hulp met taal je kind nog krijgt. Taal leren gaat nog jaren door.",
-      "Vraag ook of de taalschool een overdracht maakt naar de nieuwe school, zodat de nieuwe leerkracht weet wat je kind al kan."]],
+      "Vraag ook of de taalschool informatie stuurt naar de nieuwe school. Dan weet de nieuwe leerkracht wat je kind al kan."]],
     ["Maatwerk via het samenwerkingsverband",[
       "Lukt het niet op de gewone manier op school? Dan kan school samen met het samenwerkingsverband een plan op maat maken.",
       "Bijvoorbeeld: een deel van de dag naar school, extra begeleiding in de klas, of een combinatie van school en zorg.",
       "Vraag de intern begeleider wat er kan. Jij mag meepraten over het plan."],["schoolhulp","Samen met school"]],
     ["Wie is wie?",[
-      "<b>Leerplichtambtenaar:</b> werkt bij de gemeente. Helpt als je kind niet of weinig naar school gaat, en zoekt samen met jou en school naar een oplossing. Wil je extra vrij voor je kind, bijvoorbeeld bij een bijzondere gebeurtenis? Tot 10 dagen vraag je dat aan de directeur. Voor meer dagen beslist de leerplichtambtenaar.",
+      "<b>Leerplichtambtenaar:</b> werkt bij de gemeente. Helpt als je kind niet of weinig naar school gaat. Zoekt samen met jou en school naar een oplossing. Wil je extra vrij voor je kind, bijvoorbeeld bij een bijzondere gebeurtenis? Tot 10 dagen vraag je dat aan de directeur. Voor meer dagen beslist de leerplichtambtenaar.",
       "<b>Kindcoach:</b> iemand die je kind helpt met bijvoorbeeld zelfvertrouwen of piekeren. Kindcoach is geen beschermde naam: iedereen mag zich zo noemen. Vraag naar de opleiding en of de coach bij een beroepsvereniging is aangesloten. Meestal betaal je het zelf.",
       "<b>Bureau Jeugdzorg:</b> zo heetten vroeger de organisaties voor jeugdbescherming. Nu heten ze gecertificeerde instellingen. In Limburg heet één van die organisaties nog wel Bureau Jeugdzorg Limburg. Voor gewone hulp bij opvoeden ga je naar het wijkteam van je gemeente."],["jb","Als jeugdbescherming meekijkt"]],
     ["Naar een andere school",[
       "Gaat je kind naar een andere school, of naar de middelbare school? Dan stuurt school een <b>onderwijskundig rapport</b> naar de nieuwe school. Daarin staat hoe je kind leert en wat het nodig heeft.",
       "Je mag dit rapport inzien. Ben je het ergens niet mee eens? Zeg het tegen school. Vraag of jouw mening erbij komt."]]
   ];
-  return `<p style="margin:0">Hoe werkt school eigenlijk? Hier staat het belangrijkste op een rij: van aanmelden tot het dossier van je kind.</p>
+  return `<p style="margin:0">Hier lees je hoe school werkt. Van aanmelden tot het dossier van je kind. Tik op een kopje.</p>
   <span class="badge b-warn">Nog niet nagekeken door een deskundige</span>
   ${D.map(([t,items,lnk])=>`<details class="ex"><summary>${t}</summary><div class="in">${items.map(x=>`<p style="margin:0">• ${x}</p>`).join("")}${lnk?`<button class="chip" style="align-self:flex-start" data-go="${lnk[0]}">${lnk[1]}</button>`:""}</div></details>`).join("")}
   <div class="card"><h3>Vragen over school?</h3><p>Ouders &amp; Onderwijs helpt ouders gratis met vragen over school.</p>${cBlock("oo")}</div>
@@ -654,18 +654,18 @@ function vTesten(){
   const T=[
     ["Toetsen van school","De toetsen die school een paar keer per jaar doet bij lezen, spelling en rekenen.","Hoe je kind het doet op dat moment, vergeleken met andere kinderen van die leeftijd.","Waaróm iets moeilijk gaat. Eén lage toets is nog geen probleem.","Hoe gaat het over een langere tijd? Wat doet de school nu extra?"],
     ["Horen en zien","Een test of je kind goed hoort en goed ziet. Slecht horen of zien kan lijken op niet opletten, of op moeite met leren.","Of je kind goed hoort en ziet, en of een hulpmiddel kan helpen.","Hoe je kind leert. Hoort en ziet je kind goed? Dan weet je dat dit niet de oorzaak is.","Merkt u dat mijn kind vaak vraagt of u iets wilt herhalen, of dicht bij het bord moet zitten? Kan mijn kind vooraan zitten?",
-      {stap:"Vraag de jeugdarts of jeugdverpleegkundige van de GGD, of de huisarts. Die kunnen een eerste test doen.",wie:"Bij twijfel verwijst de huisarts naar een KNO-arts of een audiologisch centrum (horen), of naar een oogarts of orthoptist (zien).",kost:"De zorgverzekering betaalt het onderzoek. Voor kinderen is er geen eigen risico. Een bril betaal je meestal zelf, of deels via een aanvullende verzekering."}],
+      {stap:"Vraag de jeugdarts of jeugdverpleegkundige van de GGD, of de huisarts. Die kunnen een eerste test doen.",wie:"Twijfelt de huisarts? Bij horen stuurt de huisarts je door naar een KNO-arts of een audiologisch centrum. Bij zien naar een oogarts of orthoptist.",kost:"De zorgverzekering betaalt het onderzoek. Voor kinderen is er geen eigen risico. Een bril betaal je meestal zelf, of deels via een aanvullende verzekering."}],
     ["Onderzoek naar spraak en taal","Een logopedist of taalspecialist onderzoekt hoe je kind spreekt en taal begrijpt.","Waar je kind moeite mee heeft: klanken, woorden, zinnen of begrijpen.","Waarom je kind in een groep stil is. Daar kunnen veel redenen voor zijn.","Welke oefeningen helpen? Wat kan de leerkracht in de klas doen?",
       {stap:"Bespreek het met de leerkracht. Een logopedist kun je zelf bellen, zonder verwijzing.",kost:"Logopedie betaalt de basisverzekering. Voor kinderen is er geen eigen risico."}],
-    ["Onderzoek naar een taalontwikkelingsstoornis","Onderzoek als praten en taal begrijpen veel moeilijker gaan dan bij andere kinderen, terwijl je kind goed hoort. Het gehoor wordt daarbij ook getest.","Of er een taalontwikkelingsstoornis is, en welke hulp en begeleiding passen.","Of je kind slim is. Een kind kan moeite hebben met taal en toch heel slim zijn.","Begrijpt mijn kind de uitleg in de klas? Kan school extra begeleiding aanvragen als het onderzoek dat laat zien?",
+    ["Onderzoek naar een taalontwikkelingsstoornis","Praten of taal begrijpen is voor je kind veel moeilijker dan voor andere kinderen. Je kind hoort wel goed. Dan kan dit onderzoek helpen. Het gehoor wordt daarbij ook getest.","Of er een taalontwikkelingsstoornis is, en welke hulp en begeleiding passen.","Of je kind slim is. Een kind kan moeite hebben met taal en toch heel slim zijn.","Begrijpt mijn kind de uitleg in de klas? Kan school extra begeleiding aanvragen als het onderzoek dat laat zien?",
       {stap:"Bespreek het met de leerkracht. Praat ook met de logopedist, de jeugdarts of de huisarts.",wie:"Een audiologisch centrum. Daar werken onder andere logopedisten, audiologen en psychologen samen. Je hebt een verwijzing nodig van de huisarts, jeugdarts of KNO-arts.",kost:"De zorgverzekering betaalt het onderzoek. Is er een taalontwikkelingsstoornis? Dan kan school extra begeleiding aanvragen bij een organisatie voor kinderen met een taalstoornis. Dat kost jou niets."}],
     ["Onderzoek naar dyslexie","Onderzoek of lezen en spellen veel moeilijker zijn dan verwacht, ook na lange tijd extra hulp op school.","Of er ernstige dyslexie is, en welke behandeling en hulpmiddelen passen.","Of je kind slim is. Dyslexie zegt niets over hoe slim je kind is.","Komt mijn kind in aanmerking voor onderzoek dat de gemeente betaalt? Welke hulpmiddelen mag het gebruiken?",
-      {stap:"Begin bij de leerkracht. Er zijn duidelijke voorwaarden voor onderzoek dat de gemeente betaalt. Die lees je bij het onderwerp Dyslexie.",wie:"Een aanbieder van dyslexiezorg die een contract heeft met jouw gemeente.",kost:"Bij ernstige dyslexie betaalt de gemeente onderzoek en behandeling, voor kinderen op de basisschool die nog geen 13 zijn.",topic:"Dyslexie"}],
+      {stap:"Begin bij de leerkracht. Er zijn duidelijke voorwaarden voor onderzoek dat de gemeente betaalt. Die lees je bij het onderwerp Dyslexie.",wie:"Een aanbieder van dyslexiezorg die een contract heeft met jouw gemeente.",kost:"Heeft je kind ernstige dyslexie? Dan betaalt de gemeente het onderzoek en de behandeling. Dat geldt voor kinderen op de basisschool tot 13 jaar.",topic:"Dyslexie"}],
     ["Onderzoek naar dyscalculie","Onderzoek of rekenen veel moeilijker is dan verwacht, ook na lange tijd extra rekenhulp op school.","Of er een ernstig rekenprobleem is, en welke hulp en hulpmiddelen passen.","Of je kind slim is. Ook slimme kinderen kunnen dyscalculie hebben.","Welke extra rekenhulp krijgt mijn kind, en hoe lang al? Is onderzoek zinvol, en wie betaalt het? Mag mijn kind hulpmiddelen gebruiken, zoals een rekenkaart?",
       {stap:"Vraag de leerkracht welke extra rekenhulp je kind krijgt en hoe het gaat. School schrijft dat op in het leerlingdossier.",wie:"Een orthopedagoog of psycholoog. Soms van school of het samenwerkingsverband, soms bij een particuliere praktijk.",kost:"Anders dan bij dyslexie betaalt de gemeente onderzoek en behandeling van dyscalculie niet. Laat school het onderzoek doen, dan kost het jou meestal niets. Bij een particuliere praktijk betaal je het meestal zelf. Vraag altijd vooraf wat het kost."}],
     ["Onderzoek naar hoe je kind denkt en leert (intelligentieonderzoek)","Een orthopedagoog of psycholoog onderzoekt hoe je kind denkt en leert. Dat kan helpen als je kind veel sneller, of juist veel trager, leert dan andere kinderen.","Hoe je kind denkt en leert, waar het sterk in is en wat lastiger gaat.","Wat je kind later kan worden. Een uitslag is een momentopname, en maar één stukje van je kind.","Waarom is dit onderzoek nodig, en wat doet school met de uitkomst? Krijg ik een gesprek over de uitslag?",
       {stap:"Bespreek het met de leerkracht. Is meer nodig, dan kan school via de intern begeleider een onderzoek laten doen. School vraagt daarvoor eerst jouw toestemming.",wie:"Een orthopedagoog of psycholoog, van school, van het samenwerkingsverband of van een particuliere praktijk.",kost:"Laat school het onderzoek doen, dan kost het jou meestal niets. Kies je zelf voor een particuliere praktijk, dan betaal je het meestal zelf.",go:["hb","Hoogbegaafdheid"]}],
-    ["Onderzoek naar DCD (moeite met bewegen)","DCD is een coördinatie-ontwikkelingsstoornis: je kind heeft veel meer moeite met het aansturen van bewegingen dan andere kinderen van die leeftijd. Bijvoorbeeld bij schrijven, knippen, aankleden, fietsen of gym.","Waar je kind moeite mee heeft bij bewegen, en welke oefening of hulp helpt, thuis en op school.","Of je kind slim is, of zijn best doet. Kinderen met DCD doen vaak juist heel erg hun best.","Kan de leerkracht of gymleerkracht vertellen wat zij zien? Mag mijn kind hulpmiddelen gebruiken, zoals een laptop of meer tijd bij schrijven?",
+    ["Onderzoek naar DCD (moeite met bewegen)","DCD betekent: bewegen gaat voor je kind veel moeilijker dan voor andere kinderen van die leeftijd. Het lichaam doet niet goed wat je kind wil. Bijvoorbeeld bij schrijven, knippen, aankleden, fietsen of gym.","Waar je kind moeite mee heeft bij bewegen, en welke oefening of hulp helpt, thuis en op school.","Of je kind slim is, of zijn best doet. Kinderen met DCD doen vaak juist heel erg hun best.","Kan de leerkracht of gymleerkracht vertellen wat zij zien? Mag mijn kind hulpmiddelen gebruiken, zoals een laptop of meer tijd bij schrijven?",
       {stap:"Vraag de leerkracht en gymleerkracht wat zij zien. Een kinderfysiotherapeut of kinderergotherapeut kun je zelf bellen. Die doen vaak eerst een bewegingstest. Ook de jeugdarts kan meekijken.",wie:"Helpt de therapie na een paar maanden te weinig, of zijn er meer zorgen? Dan verwijst de huisarts of jeugdarts naar een revalidatiecentrum of ziekenhuis. Daar onderzoekt een team je kind, onder leiding van een kinderrevalidatiearts.",kost:"De zorgverzekering betaalt dit. Voor kinderen is er geen eigen risico."}],
     ["Schrijven en fijne motoriek","Onderzoek naar schrijven, knippen, tekenen en aankleden. Bijvoorbeeld als schrijven veel moeite kost, pijn doet of slecht te lezen is.","Wat lastig gaat bij kleine bewegingen met de handen, en welke oefeningen of hulpmiddelen helpen.","Of je kind slordig is of niet zijn best doet.","Hoe gaat schrijven in de klas? Mag mijn kind een hulpmiddel gebruiken, zoals een pengreep, een laptop of meer tijd?",
       {stap:"Vraag de leerkracht hoe schrijven in de klas gaat. Een kinderergotherapeut of kinderfysiotherapeut kun je zelf bellen, zonder verwijzing.",wie:"Een kinderergotherapeut of kinderfysiotherapeut. Zijn er meer zorgen over bewegen? Lees dan ook bij DCD.",kost:"De basisverzekering betaalt ergotherapie (10 uur per jaar) en een aantal behandelingen kinderfysiotherapie. Voor kinderen is er geen eigen risico."}],
@@ -690,7 +690,7 @@ function ggd(){const r=S.school?S.school.r:S.regio; if(r==="zuid") return ["GGD 
 function jgzText(){
   const g=ggd(), who=g?g[0]:"de GGD in jouw regio";
   if(S.age==="0-4") return ["Consultatiebureau","Voor kinderen tot 4 jaar. Gratis. Je kunt er terecht met vragen over groei, praten, slapen, eten en gedrag."];
-  return ["Jeugdarts of jeugdverpleegkundige van "+who,"Na het consultatiebureau (vanaf 4 jaar) blijft de jeugdgezondheidszorg van de GGD er voor je kind, tot 18 jaar. Gratis. Ze komen ook op school. Je kunt zelf een afspraak maken over gedrag, praten, slapen of gevoelens."+(g?cBlock(g[2]):`<div class="contact" style="margin-top:8px"><span class="muted">Zuid-Limburg:</span>${cBlock("ggdzl")}<span class="muted" style="margin-top:6px">Noord- en Midden-Limburg:</span>${cBlock("ggdln")}</div>`)];
+  return ["Jeugdarts of jeugdverpleegkundige van "+who,"Na het consultatiebureau, vanaf 4 jaar, kun je terecht bij de jeugdarts van de GGD. Dat kan tot je kind 18 is. Gratis. Ze komen ook op school. Je kunt zelf een afspraak maken over gedrag, praten, slapen of gevoelens."+(g?cBlock(g[2]):`<div class="contact" style="margin-top:8px"><span class="muted">Zuid-Limburg:</span>${cBlock("ggdzl")}<span class="muted" style="margin-top:6px">Noord- en Midden-Limburg:</span>${cBlock("ggdln")}</div>`)];
 }
 function vZorg(){
   const [jt,jd]=jgzText();
@@ -700,17 +700,17 @@ function vZorg(){
     ["Wijkteam of sociaal team van je gemeente","Hulp bij opvoeden en hulp thuis. Ze kunnen ook jeugdhulp regelen, zoals een training of een psycholoog. Elke gemeente geeft het een eigen naam.","Zelf bellen, zonder verwijzing","Gratis",null,"Gemeente"],
     ["Schoolmaatschappelijk werker","Praat met ouders en kinderen en kent de hulp in de buurt. Niet elke school heeft er een: vraag het de intern begeleider.","Via school","Gratis",["4-8","8-12","12+"],"School"],
     ["Ouder- en jeugdsteunpunt","Voor vragen over extra ondersteuning op school. Hoort niet bij de school.","Zelf bellen of mailen","Gratis",["4-8","8-12","12+"],"School"],
-    ["Onafhankelijke cliëntondersteuner","Iemand die naast jou staat als je hulp aanvraagt bij de gemeente, bijvoorbeeld bij een gesprek met het wijkteam. Elke gemeente moet dit regelen. In Zuid-Limburg doet MEE Zuid-Limburg dit onder andere."+((S.school?S.school.r:S.regio)!=="noord"&&(S.school?S.school.r:S.regio)!=="midden"?`<br><b>MEE Zuid-Limburg:</b>${cBlock("mee")}`:""),"Zelf bellen, of vraag het bij je gemeente","Gratis",null,"Gemeente"],
+    ["Onafhankelijke cliëntondersteuner","Iemand die met je meegaat als je hulp vraagt bij de gemeente. Bijvoorbeeld bij een gesprek met het wijkteam. Elke gemeente moet dit regelen. In Zuid-Limburg doet MEE Zuid-Limburg dit onder andere."+((S.school?S.school.r:S.regio)!=="noord"&&(S.school?S.school.r:S.regio)!=="midden"?`<br><b>MEE Zuid-Limburg:</b>${cBlock("mee")}`:""),"Zelf bellen, of vraag het bij je gemeente","Gratis",null,"Gemeente"],
     ["Huisarts","Kijkt of er iets lichamelijks speelt en kan doorverwijzen naar een kinderarts, psycholoog of andere specialist.","Zelf een afspraak maken","Gratis voor kinderen",null,"Zorg"],
     ["Praktijkondersteuner bij de huisarts","Veel huisartsen hebben een praktijkondersteuner voor kinderen of voor psychische klachten. Een paar gesprekken, vaak zonder lange wachtlijst.","Via de huisarts","Gratis voor kinderen",null,"Zorg"],
     ["Logopedist","Helpt bij praten, taal, stem en slikken.","Zelf bellen, een verwijzing is niet nodig","Vergoed door de zorgverzekering",null,"Zorg"],
-    ["Ergotherapeut","Helpt je kind bij dagelijkse dingen die moeilijk gaan: schrijven, knippen, aankleden, veters strikken, eten, en omgaan met prikkels zoals geluid en drukte. Kijkt ook mee op school of thuis.","Zelf bellen, een verwijzing is niet nodig","Vergoed door de basisverzekering, 10 uur per jaar",null,"Zorg"],
+    ["Ergotherapeut","Helpt je kind bij dagelijkse dingen die moeilijk gaan. Zoals schrijven, knippen, aankleden, veters strikken en eten. Of omgaan met geluid en drukte. Kijkt ook mee op school of thuis.","Zelf bellen, een verwijzing is niet nodig","Vergoed door de basisverzekering, 10 uur per jaar",null,"Zorg"],
     ["Kinderfysiotherapeut","Helpt bij bewegen, zoals rennen, fietsen, schrijven of evenwicht.","Zelf bellen, of via de huisarts","Vergoed voor kinderen, tot een maximum aantal behandelingen",null,"Zorg"],
     ["Kinderarts","Een specialist in het ziekenhuis, bijvoorbeeld bij zorgen over ontwikkeling of gezondheid.","Verwijzing van huisarts of jeugdarts nodig","Vergoed, geen eigen risico tot 18 jaar",null,"Zorg"],
     ["Psycholoog of orthopedagoog","Voor angst, somberheid, gedrag, trauma of een onderzoek.","Verwijzing nodig van huisarts, jeugdarts of wijkteam","De gemeente betaalt, als de psycholoog een contract heeft met jouw gemeente",null,"Zorg"]
   ];
   const list=PLACES.filter(x=>!S.age||!x[4]||x[4].includes(S.age));
-  return `<p style="margin:0">Je hoeft niet alles via de huisarts te doen. Hier zie je waar je zelf kunt aankloppen, en voor wat je een verwijzing nodig hebt.</p>
+  return `<p style="margin:0">Je hoeft niet alles via de huisarts te doen. Hier zie je waar je zelf naartoe kunt, en voor wat je een verwijzing nodig hebt.</p>
   <div class="card qa"><label>Hoe oud is je kind?</label><div class="hint">Dan laten we zien wat bij die leeftijd past.</div><div class="chips">${AGES.map(([k,t])=>`<button class="chip${S.age===k?" on":""}" data-age="${k}">${t}</button>`).join("")}</div></div>
   <div class="chips"><span class="badge b-check">Zelf aankloppen</span><span class="badge b-story">Verwijzing nodig</span></div>
   <div class="list">${list.map(([t,d,h,k,_,g])=>`<div class="card"><span class="muted" style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">${g}</span><h3 style="margin-top:4px">${t}</h3><p>${d}</p><p style="margin-top:8px"><span class="badge ${/[Vv]erwijzing nodig/.test(h)?"b-story":"b-check"}">${h}</span> <span class="badge b-ex">${k}</span></p></div>`).join("")}</div>
@@ -729,7 +729,7 @@ function vZorg(){
     <p style="margin-top:12px"><b>Veilig Thuis</b> · zorgen over geweld of onveiligheid</p>${cBlock("vt")}
     <p style="margin-top:12px"><b>De Kindertelefoon</b></p>${cBlock("kt")}
     <p class="muted" style="margin-top:10px">Wijkteams per gemeente komen in de volgende versie.</p></div>
-  <button class="row" data-go="schoolhulp"><span><b>Begeleiding op school of thuis</b><small>Ambulante begeleiding: hoe kom je eraan, wie betaalt?</small></span><span>›</span></button>
+  <button class="row" data-go="schoolhulp"><span><b>Begeleiding op school of thuis</b><small>Hulp op school of thuis: hoe vraag je het aan, en wie betaalt?</small></span><span>›</span></button>
   <button class="row" data-go="jb"><span><b>Als jeugdbescherming meekijkt</b><small>Wat doen ze, en waar vind je steun?</small></span><span>›</span></button>
   <div class="note">Ook jij als ouder mag hulp vragen. Bij de huisarts, het wijkteam of het ouder- en jeugdsteunpunt.</div>
   <button class="row" data-go="geld"><span><b>Wie betaalt wat?</b><small>Verzekering, gemeente, school, vervoer</small></span><span>›</span></button>
@@ -741,8 +741,8 @@ function vHB(){
   return `<p style="margin:0">Een slim kind kan ook vastlopen. Bijvoorbeeld door verveling, faalangst, of omdat het niet meer wil leren.</p>
   <details class="ex" open><summary>Wat betekent het?</summary><div class="in">
     <div class="kv"><b>Hoogbegaafd</b>Een kind dat veel sneller en anders denkt en leert dan andere kinderen van die leeftijd. Vaak ook heel nieuwsgierig en gevoelig.</div>
-    <div class="kv"><b>Ontwikkelingsvoorsprong</b>Bij jonge kinderen (tot ongeveer 7 jaar) zeggen we liever "ontwikkelingsvoorsprong". Het kind is verder dan leeftijdsgenoten, maar het is nog te vroeg om te zeggen of het hoogbegaafd is.</div>
-    <div class="kv"><b>Wat je kunt zien</b>Snel klaar en zich vervelen, veel vragen stellen, moeite met herhaling, boos of somber worden op school, of juist heel stil.</div></div></details>
+    <div class="kv"><b>Ontwikkelingsvoorsprong</b>Bij jonge kinderen (tot ongeveer 7 jaar) zeggen we liever "ontwikkelingsvoorsprong". Het kind is verder dan andere kinderen van die leeftijd. Maar het is nog te vroeg om te zeggen of het hoogbegaafd is.</div>
+    <div class="kv"><b>Wat je kunt zien</b>Snel klaar zijn en zich vervelen. Veel vragen stellen. Geen zin in steeds hetzelfde. Boos of somber worden op school, of juist heel stil.</div></div></details>
   <details class="ex"><summary>Wat kun je op school vragen?</summary><div class="in">
     <div class="kv"><b>Minder herhaling</b>Je kind slaat oefenstof over die het al kan. Scholen noemen dit "compacten".</div>
     <div class="kv"><b>Verrijking</b>Moeilijkere of andere opdrachten in de klas.</div>
@@ -750,7 +750,7 @@ function vHB(){
     <div class="kv"><b>Een klas overslaan</b>Soms past een hogere groep beter. Dit bespreek je goed met school.</div>
     <div class="kv"><b>Onderzoek</b>School kan kijken of een onderzoek helpt om je kind beter te begrijpen.</div>
     <div class="say"><b>Dit kun je zeggen</b>Mijn kind verveelt zich en wordt steeds bozer of stiller. Kunnen we samen kijken of er meer uitdaging mogelijk is?</div></div></details>
-  <div class="card"><span class="badge b-check">✓ Nagekeken informatie · bron: Rijksoverheid</span><span class="chkdate">Laatst nagekeken: ${CHECKED_ON}</span><h3 style="margin-top:8px">Ook hier geldt passend onderwijs</h3><p>Heeft een hoogbegaafd kind extra ondersteuning nodig, dan moet de school ook voor dit kind een passende plek zoeken. Kom je er niet uit? Bel het ouder- en jeugdsteunpunt.</p></div>
+  <div class="card"><span class="badge b-check">✓ Nagekeken informatie · bron: Rijksoverheid</span><span class="chkdate">Laatst nagekeken: ${CHECKED_ON}</span><h3 style="margin-top:8px">Ook hier geldt passend onderwijs</h3><p>Heeft een hoogbegaafd kind extra hulp nodig? Dan moet school ook voor dit kind een goede plek zoeken. Kom je er niet uit? Bel het ouder- en jeugdsteunpunt.</p></div>
   <h3>Hulp in Limburg</h3>
   <div class="chips">${[["alle","Heel Limburg"],["noord","Noord"],["midden","Midden"],["zuid","Zuid"]].map(([k,t])=>`<button class="chip${r===k?" on":""}" data-hbr="${k}">${t}</button>`).join("")}</div>
   <div class="note">Groen: we hebben op hun eigen website gezien dat ze dit aanbieden. Dat zegt nog niets over de kwaliteit. Oranje: een tip, nog niet nagekeken. Vraag altijd wat het kost. Onderzoek en coaching betaal je vaak zelf, tenzij het via de gemeente gaat.</div>
@@ -875,7 +875,7 @@ const HW_STEPS=[
     ["De jeugdarts of jeugdverpleegkundige.",`Van ${g?g[0]:"de GGD"}. Gratis. Kijkt naar de hele ontwikkeling, ook naar slapen en moe zijn.`],
     ["Het wijkteam van je gemeente.","Voor hulp thuis, bijvoorbeeld als het gezin het zwaar heeft. Gratis."],
     ["Het ouder- en jeugdsteunpunt.","Luistert en denkt mee. Hoort niet bij de school."]])}</div>
-  <div class="chips" style="margin-top:8px"><button class="chip" data-go="zorg">Waar kun je aankloppen?</button><button class="chip" data-go="regio">Jouw steunpunt</button><button class="chip" data-cat="leren">Route bij Leren &amp; school</button></div>`}]
+  <div class="chips" style="margin-top:8px"><button class="chip" data-go="zorg">Waar vind je hulp?</button><button class="chip" data-go="regio">Jouw steunpunt</button><button class="chip" data-cat="leren">Route bij Leren &amp; school</button></div>`}]
 ];
 function hwRoute(){
   const st=S.hw.steps||[], here=HW_STEPS.findIndex(x=>!st.includes(x[0]));
@@ -957,7 +957,7 @@ function hwLastig(){
     ["Dreig niet.","Gebruik huiswerk niet als straf. Dan wordt leren iets naars."],
     ["Huilen of schreeuwen? Stop.","Het is het niet waard. Probeer het morgen op een ander moment."]])}</div>
   <div class="card" style="background:var(--c5)"><h3>Na afloop</h3><p>Zeg iets liefs, ook na een lastig moment. Bijvoorbeeld: “Dat was moeilijk. Fijn dat je het probeerde.” Een knuffel helpt ook.</p></div>
-  <div class="next"><div class="lbl">Gaat het vaak mis?</div><h3>Praat erover met de leerkracht</h3><p>Is er bijna elke keer strijd, huilt je kind, heeft het buikpijn, of duurt het veel langer dan de bedoeling? Dat is belangrijk om te weten voor school. Misschien is het te veel of te moeilijk. Samen zoek je een oplossing.</p></div>
+  <div class="next"><div class="lbl">Gaat het vaak mis?</div><h3>Praat erover met de leerkracht</h3><p>Is er bijna elke keer strijd? Huilt je kind, of heeft het buikpijn? Of duurt het veel langer dan de bedoeling? Dat is belangrijk om te weten voor school. Misschien is het te veel of te moeilijk. Samen zoek je een oplossing.</p></div>
   <div class="card"><h3>Dit kun je de leerkracht vragen</h3>${hwVragen()}
     <button class="ghost" style="margin-top:8px" data-go="gesprek">Gesprek voorbereiden</button></div>
   <button class="row" data-go="dag"><span><b>Schrijf op hoe het ging</b><small>In de dagcheck zie je na een paar weken wat steeds terugkomt</small></span><span>›</span></button>
@@ -971,7 +971,7 @@ function dysBlock(){
     <div class="tl" style="margin-top:10px">${li([
       "Je kind zit op de basisschool, en is nog geen 13 jaar als het wordt aangemeld.",
       "Bij <b>drie leestoetsen achter elkaar</b> hoort je kind bij de kinderen die het minst goed lezen: de laagste 10 procent. School toetst lezen meestal in het midden en aan het eind van het schooljaar. Daarom kan onderzoek vaak pas vanaf groep 4.",
-      "Je kind kreeg op school al <b>extra hulp bij lezen</b>, en dat hielp te weinig. Die hulp duurt minstens twee periodes van ongeveer 10 tot 12 weken, minstens 1 uur per week, alleen of in een klein groepje.",
+      "Je kind kreeg op school al <b>extra hulp bij lezen</b>, en dat hielp te weinig. Die hulp duurt twee keer ongeveer 10 tot 12 weken. Je kind krijgt minstens 1 uur per week hulp, alleen of in een klein groepje.",
       "School schrijft dit allemaal op in het <b>leerlingdossier</b>. Daarin staan de toetsen en de extra hulp.",
       "School en jij denken allebei dat het om ernstige dyslexie kan gaan."])}</div>
     <div class="note" style="margin-top:10px">Twijfel je? Vraag het de leerkracht. Wacht niet te lang: op de middelbare school betaalt de gemeente geen onderzoek of behandeling meer.</div></div>
@@ -986,7 +986,7 @@ function dysBlock(){
     <p style="margin:0">• <b>Ernstige dyslexie:</b> je kind krijgt een dyslexieverklaring. De gemeente betaalt ook de behandeling. Die duurt meestal ongeveer een jaar, één keer per week. Jullie oefenen thuis mee.</p>
     <p style="margin:0">• <b>Dyslexie, maar niet ernstig:</b> je kind krijgt wel een dyslexieverklaring. De behandeling betaalt de gemeente dan niet.</p>
     <p style="margin:0">• <b>Geen dyslexie:</b> school blijft helpen met lezen. Vraag samen wat de volgende stap is.</p>
-    <p style="margin:0">• Met een dyslexieverklaring kan je kind op school hulp krijgen, zoals meer tijd bij toetsen of een programma dat teksten voorleest. Bespreek met school wat past.</p></div></details>
+    <p style="margin:0">• Met een dyslexieverklaring krijgt je kind op school hulp. Bijvoorbeeld meer tijd bij toetsen, of een programma dat teksten voorleest. Bespreek met school wat past.</p></div></details>
   <details class="ex"><summary>Wat kost het?</summary><div class="in">
     <p style="margin:0">• Onderzoek en behandeling via de regeling van de gemeente kosten jou niets.</p>
     <p style="margin:0">• Kies je voor onderzoek bij een praktijk zonder contract met je gemeente, of voldoet je kind niet aan de voorwaarden? Dan betaal je het meestal zelf. Vraag altijd vooraf wat het kost.</p>
@@ -1027,7 +1027,7 @@ function vGeld(){
       "Niet verplicht. Kan extra fysiotherapie vergoeden, of een deel van bijvoorbeeld een cursus.",
       "Elke verzekering is anders. Kijk in je polis of bel je verzekeraar, vóór je begint."]],
     ["Gemeente (jeugdhulp)","check",[
-      "De gemeente betaalt jeugdhulp: bijvoorbeeld een psycholoog, onderzoek naar ADHD of autisme, behandeling van ernstige dyslexie, opvoedhulp en begeleiding.",
+      "De gemeente betaalt jeugdhulp. Bijvoorbeeld een psycholoog, onderzoek naar ADHD of autisme, hulp bij ernstige dyslexie, en hulp bij opvoeden.",
       "Je hebt een verwijzing nodig van de huisarts, jeugdarts of medisch specialist, of een besluit van het wijkteam.",
       "De hulpverlener moet een contract hebben met jouw gemeente. Vraag dat altijd vooraf.",
       "Je kunt soms kiezen voor een <b>persoonsgebonden budget</b>: geld van de gemeente waarmee je zelf de hulp inkoopt. Je moet dan wel zelf de administratie doen."]],
@@ -1082,7 +1082,7 @@ function vSchoolhulp(){
     <p>• Neem je kind mee naar het gesprek als het kan. Laat het zelf vertellen wat het merkt.</p>
     <p>• Hoe ouder je kind, hoe meer het zelf mag meedenken.</p>
     <p>• Begin bij de leerkracht. Is er meer nodig? Dan komt de intern begeleider erbij.</p>
-    <button class="ghost" style="margin-top:10px" data-go="gesprek">Bereid het gesprek voor</button></div>
+    <button class="ghost" style="margin-top:10px" data-go="gesprek">Gesprek voorbereiden</button></div>
   <div class="card" style="background:var(--c4)"><span class="badge b-check">✓ Nagekeken uitleg</span><span class="chkdate">Laatst nagekeken: ${CHECKED_ON}</span><h3 style="margin-top:8px">Ambulante begeleiding</h3>
     <p>Ambulant betekent: de begeleider komt naar jullie toe. Je kind hoeft dan niet ergens anders heen. De begeleider helpt in de klas, of bij jullie thuis.</p></div>
   <div class="rc"><div class="n">1</div><div><h4>Begeleiding op school</h4><p>Eerst helpt de school zelf. Is meer nodig? Dan vraagt de school advies aan het samenwerkingsverband (het steunpunt passend onderwijs). Er kan dan een begeleider in de klas komen. De school maakt soms een plan voor je kind. Dat heet een ontwikkelingsperspectief.</p><p><b>Wie betaalt?</b> De school en het samenwerkingsverband. Jij betaalt niets.</p><p><b>Hoe kom je eraan?</b> Bespreek het eerst met de leerkracht. Is er meer nodig? Dan schakelt de leerkracht de intern begeleider in.</p></div></div>
@@ -1159,7 +1159,7 @@ function vNotes(){
     ${S.dos.length?"":""}<div class="tl">${list.map(i=>`<div class="ti t-${TCLS[i.type]}"><div class="meta"><b>${TYPES[i.type]}</b><span>${fmt(i.date)}</span></div><p>${esc(i.text)}</p>${i.type==="afspraak"?`<button class="chip" style="margin-top:8px" data-agenda="${i.date}|${esc(i.text.slice(0,90))}">Zet in je agenda</button>`:""}</div>`).join("")||'<p class="muted">Nog niets opgeschreven. Begin gerust klein.</p>'}</div>`;
   } else if(S.dtab==="geprobeerd"){
     body=`<p style="margin:0">Houd bij wat je al gevraagd hebt, en wat er mee gebeurd is. Zo zie je wie de volgende stap moet zetten.</p>
-    ${S.addingTry?tryForm():`<button class="primary" data-addtry>+ Nieuwe aanvraag of traject</button>`}
+    ${S.addingTry?tryForm():`<button class="primary" data-addtry>+ Schrijf op wat je hebt gevraagd</button>`}
     ${S.tries.some(i=>i.ex)?`<div class="sheet-note"><span class="badge b-ex">Voorbeeld</span> Dit zijn voorbeelden.</div>`:""}
     ${S.tries.length?"":""}<div class="list">${S.tries.map(t=>`<div class="card"><div class="meta" style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="muted">${fmt(t.date)} · ${esc(t.wie)}</span></div><h3 style="margin-top:6px">${esc(t.wat)}</h3>${ansLine(t)}${!t.reactie&&t.exp?`<p class="muted">Antwoord verwacht vóór ${fmt(t.exp)}</p>`:""}${ansBox(t)}</div>`).join("")}</div>`;
   } else {
@@ -1262,7 +1262,7 @@ function vBrief(){
   <textarea class="input letter" id="brieftxt">${esc(makeLetter())}</textarea>
   <button class="primary" data-copyid="brieftxt">Kopieer de brief</button>
   ${printBtn("brief")}
-  <button class="ghost" data-tried>Zet bij Wat is al geprobeerd?</button>
+  <button class="ghost" data-tried>Schrijf op wat je al geprobeerd hebt</button>
   <p class="sheet-note">ⓘ Lees de brief rustig na en pas hem aan. Twijfel je? Het ouder- en jeugdsteunpunt kijkt gratis mee.</p>`;
 }
 function vPrivacy(){
@@ -1284,10 +1284,47 @@ function render(){
   const showBack=!ROOT.includes(v);
   const foot = v==="flow"&&S.step<4 ? `<div style="padding:10px 16px;background:var(--bg)"><button class="primary" data-next>${S.step===1?(S.a.verhaal?"Volgende":"Overslaan"):S.step===2?"Laat mijn route zien":"Wat kan ik nu doen?"}</button></div>`:"";
   $("#screen").innerHTML=`
-    <div class="appbar">${showBack?`<button class="back" data-back aria-label="Terug">‹</button>`:""}<div class="ttl">${title()}</div>${tab==="dossier"&&v!=="afdruk"?`<button class="appicon" data-go="afdruk" aria-label="Delen of afdrukken" title="Delen of afdrukken"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>`:""}<button class="speak" aria-pressed="false" aria-label="Lees dit scherm voor"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg> Lees voor</button></div>
+    <div class="appbar">${showBack?`<button class="back" data-back aria-label="Terug">‹</button>`:""}<div class="ttl">${title()}</div>${v==="dossier"?`<button class="appicon" data-go="afdruk" aria-label="Delen of afdrukken" title="Delen of afdrukken"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>`:""}<button class="aa" data-lees aria-label="Makkelijk lezen: letters groter" title="Makkelijk lezen">Aa</button><button class="speak" aria-pressed="false" aria-label="Lees dit scherm voor"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg> Lees voor</button></div>
     <div class="body">${KIDS.length>1&&["route","dossier","dag","huiswerk"].includes(v)?kidBar():""}${VIEWS[v]()}</div>${foot}
     <nav class="nav">${[["start","Start"],["route","Mijn route"],["huiswerk","Leren thuis"],["dossier","Mijn dossier"]].map(([k,t])=>`<button class="${tab===k?"on":""}" data-go="${k}">${ICON[k]}${t}</button>`).join("")}</nav>`;
+  naRender();
 }
+/* ---------- makkelijk lezen ---------- */
+const WOORDEN={
+ "onderwijskundig rapport":"Een verslag over je kind. School stuurt het naar de nieuwe school.",
+ "intern begeleider":"De juf of meester op school die helpt als een kind extra hulp nodig heeft.",
+ "samenwerkingsverband":"Scholen in jouw regio die samen zorgen voor extra hulp aan kinderen.",
+ "ontwikkelingsperspectief":"Een plan van school. Daarin staat wat je kind kan leren en welke hulp het krijgt.",
+ "groeidocument":"Een plan van school over je kind: hoe het gaat, wat het nodig heeft en wat de afspraken zijn.",
+ "leerplichtambtenaar":"Iemand van de gemeente. Die let erop dat elk kind naar school gaat.",
+ "kerndoelen":"Wat elk kind op de basisschool moet leren. De overheid bepaalt dat.",
+ "schoolgids":"Een boekje of website van school. Daarin staan de regels en afspraken van school.",
+ "dyslexie":"Lezen en spellen gaan heel moeilijk, ook na veel oefenen. Het zegt niets over hoe slim je kind is.",
+ "audiologisch centrum":"Een plek waar ze onderzoeken hoe goed je kind hoort en praat."
+};
+const LEES=(()=>{try{return JSON.parse(localStorage.getItem("wws_lees")||"{}")}catch(e){return {}}})();
+function leesToepassen(){const h=document.documentElement;h.classList.toggle("lees-groot",LEES.g===1);h.classList.toggle("lees-xgroot",LEES.g===2);h.classList.toggle("lees-ruim",!!LEES.r);h.classList.toggle("lees-woord",LEES.w!==false)}
+function leesPaneel(){return `<div class="leesp" role="dialog" aria-label="Makkelijk lezen"><b>Makkelijk lezen</b>
+ <div class="muted">Letters</div><div class="seg">${[["Gewoon",0],["Groot",1],["Extra groot",2]].map(([t,k])=>`<button class="${(LEES.g||0)===k?"on":""}" data-leesg="${k}" style="font-size:${15+k*2}px">${t}</button>`).join("")}</div>
+ <label class="leesr"><input type="checkbox" data-leesr ${LEES.r?"checked":""}> Meer ruimte tussen de regels</label>
+ <label class="leesr"><input type="checkbox" data-leesw ${LEES.w!==false?"checked":""}> Moeilijke woorden uitleggen</label>
+ <button class="primary" data-leesdicht>Klaar</button></div>`}
+function naRender(){
+  const body=$(".body"); if(!body) return;
+  if(S.leesOpen) body.insertAdjacentHTML("afterbegin",leesPaneel());
+  // voorleesknop in elk uitklapblok
+  body.querySelectorAll("details > .in").forEach(d=>{if(!d.querySelector(".leesblok"))d.insertAdjacentHTML("afterbegin",`<button class="leesblok" data-leesblok aria-label="Lees dit stuk voor"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg> Lees dit voor</button>`)});
+  // moeilijke woorden: eerste keer per scherm een uitleg-knopje
+  if(LEES.w===false) return;
+  const gehad=new Set();
+  const w=document.createTreeWalker(body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest("button,input,textarea,select,summary,.woord,.leesp,script")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  nodes.forEach(n=>{for(const k of Object.keys(WOORDEN)){if(gehad.has(k))continue;const i=n.data.toLowerCase().indexOf(k);if(i<0)continue;gehad.add(k);
+    const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+k.length);const b=document.createElement("button");b.className="woord";b.dataset.woord=k;b.setAttribute("aria-label",k+": tik voor uitleg");r.surroundContents(b);break}});
+}
+function zegHardop(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="nl-NL";u.rate=.92;const v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.startsWith("nl"));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){toast("Voorlezen werkt niet in deze browser")}}
+leesToepassen();
+document.addEventListener("change",e=>{const d=e.target.dataset||{};if("leesr" in d){LEES.r=e.target.checked}else if("leesw" in d){LEES.w=e.target.checked}else return;localStorage.setItem("wws_lees",JSON.stringify(LEES));leesToepassen();keepScroll()});
 function jump(spec){
   const [v,x]=spec.split(":");
   if(v==="flow"){ if(!S.a.cat){go("start");return} S.step=+x; S.hist=[["start",1]]; S.view="flow"; render(); $(".body").scrollTop=0; return}
@@ -1301,6 +1338,12 @@ document.addEventListener("click",e=>{
   if(d.jump){e.preventDefault();jump(d.jump);return}
   if(d.go){e.preventDefault();go(d.go);return}
   if(t.classList.contains("speak")) return speak();
+  if("lees" in d){S.leesOpen=!S.leesOpen;keepScroll();if(S.leesOpen)$(".body").scrollTop=0;return}
+  if("leesdicht" in d){S.leesOpen=false;keepScroll();return}
+  if(d.leesg!==undefined){LEES.g=+d.leesg;localStorage.setItem("wws_lees",JSON.stringify(LEES));leesToepassen();keepScroll();return}
+  if("leesblok" in d){const box=t.parentElement;zegHardop(box.parentElement.querySelector("summary").innerText+". "+box.innerText.replace("Lees dit voor","").replace(/\n+/g,". "));return}
+  if(d.woord){const blok=t.closest("p,li,h3,h4,.in,.card")||t;const open=blok.nextElementSibling&&blok.nextElementSibling.classList.contains("uitleg")&&blok.nextElementSibling.dataset.w===d.woord;document.querySelectorAll(".uitleg").forEach(x=>x.remove());if(!open){(t.closest("p,li,h3,h4,.in,.card")||t).insertAdjacentHTML("afterend",`<span class="uitleg" role="note" data-w="${d.woord}"><b>${d.woord[0].toUpperCase()+d.woord.slice(1)}:</b> ${WOORDEN[d.woord]} <button class="leesblok" data-zeg="${d.woord}">Lees voor</button></span>`)}return}
+  if(d.zeg){zegHardop(d.zeg+". "+WOORDEN[d.zeg]);return}
   if("back" in d) return back();
   if(d.cat){ if(d.cat==="geld"){go("geld");return} if(S.a.cat!==d.cat){S.a={cat:d.cat,asked:[]};} saveA(); S.hist=[["start",1]]; S.view="flow"; S.step=1; render(); return}
   if("next" in d){S.step++;render();$(".body").scrollTop=0;return}
