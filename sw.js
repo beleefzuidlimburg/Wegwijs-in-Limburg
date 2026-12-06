@@ -1,7 +1,7 @@
 /* Zorgt dat de app ook zonder internet werkt.
    Pas je iets aan in de app? Verhoog dan het nummer hieronder (v1 -> v2),
    anders zien telefoons de oude versie. */
-const VERSIE = "wegwijs-v17";
+const VERSIE = "wegwijs-v22";
 const BESTANDEN = [
   "./", "index.html", "manifest.webmanifest",
   "css/app.css", "js/scholen.js", "js/teksten.js", "js/app.js", "img/welkom.jpg",
