@@ -480,3 +480,152 @@ button.woord{all:unset;cursor:pointer;color:inherit;font:inherit;border-bottom:2
 .appbar .ttl{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}
 .uitleg{display:block;font-weight:400;margin:6px 0;padding:10px 12px;background:#fff4e8;border-left:4px solid #c9501c;border-radius:10px;font-size:15px;line-height:1.5;color:var(--ink)}
 .uitleg .leesblok{margin-top:6px;display:flex}
+
+/* ==========================================================
+   HUISSTIJL WEGWIJS IN LIMBURG (december 2026)
+   Navy #12477D · Blue #1596D2 · Orange #FFA62B
+   Soft Blue #EAF5FB · Warm White #F7F8FA · Text Dark #263747
+   Lettertype: Plus Jakarta Sans (staat in de app zelf, geen internet nodig)
+   Oranje alleen als vlak (knoppen, accenten) met donkere letters erop:
+   witte letters op oranje zijn te slecht leesbaar.
+   ========================================================== */
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:200 800;font-display:swap;src:url(../fonts/plus-jakarta-sans.woff2) format("woff2")}
+@font-face{font-family:"Plus Jakarta Sans";font-style:italic;font-weight:200 800;font-display:swap;src:url(../fonts/plus-jakarta-sans-italic.woff2) format("woff2")}
+:root,:root[data-theme="light"]{
+  --navy:#12477D; --blue:#1596D2; --orange:#FFA62B; --softblue:#EAF5FB; --warmwhite:#F7F8FA; --textdark:#263747;
+  --f-head:"Plus Jakarta Sans",system-ui,sans-serif; --f-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:#F7F8FA; --paper:#ffffff; --ink:#263747; --soft:#4d5f70; --line:#dce6ee; --tint:#EAF5FB;
+  --accent:#FFA62B; --accent-ink:#12304f; --accent-text:#9a5200; --accent-soft:#fff1dc;
+  --check:#1d7a55; --check-soft:#e0f3ea; --story:#12477D; --story-soft:#EAF5FB;
+  --warn:#a3442f; --warn-soft:#fbe7e1; --frame:#12304f;
+  --brand:#12477D; --brand2:#1596D2; --on-brand:#ffffff;
+  --c1:#EAF5FB;--i1:#12477D; --c2:#e1f1fa;--i2:#0d6a99; --c3:#fff1dc;--i3:#8a4b00;
+  --c4:#e3f4ec;--i4:#1d6b4a; --c5:#eef2f7;--i5:#a3442f; --c6:#fff6e3;--i6:#7a5500;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --navy:#12477D; --blue:#1596D2; --orange:#FFA62B; --softblue:#EAF5FB; --warmwhite:#F7F8FA; --textdark:#263747;
+  --f-head:"Plus Jakarta Sans",system-ui,sans-serif; --f-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:#F7F8FA; --paper:#ffffff; --ink:#263747; --soft:#4d5f70; --line:#dce6ee; --tint:#EAF5FB;
+  --accent:#FFA62B; --accent-ink:#12304f; --accent-text:#9a5200; --accent-soft:#fff1dc;
+  --check:#1d7a55; --check-soft:#e0f3ea; --story:#12477D; --story-soft:#EAF5FB;
+  --warn:#a3442f; --warn-soft:#fbe7e1; --frame:#12304f;
+  --brand:#12477D; --brand2:#1596D2; --on-brand:#ffffff;
+  --c1:#EAF5FB;--i1:#12477D; --c2:#e1f1fa;--i2:#0d6a99; --c3:#fff1dc;--i3:#8a4b00;
+  --c4:#e3f4ec;--i4:#1d6b4a; --c5:#eef2f7;--i5:#a3442f; --c6:#fff6e3;--i6:#7a5500;
+}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b1d30; --paper:#122b45; --ink:#eef4f9; --soft:#a9bfd1; --line:#244766; --tint:#163656;
+  --accent:#FFA62B; --accent-ink:#12304f; --accent-text:#ffbf66; --accent-soft:#3a2b14;
+  --check:#6fd3a6; --check-soft:#123a2c; --story:#8fd0f2; --story-soft:#163656;
+  --warn:#f39a84; --warn-soft:#3f2420; --frame:#000;
+  --brand:#1596D2; --brand2:#12477D;
+  --c1:#163656;--i1:#a9dcf6; --c2:#123c5c;--i2:#8fd0f2; --c3:#3a2b14;--i3:#ffc678;
+  --c4:#123a2c;--i4:#86dbb3; --c5:#1f3147;--i5:#f39a84; --c6:#352b14;--i6:#f2cf7c}}
+:root[data-theme="dark"]{
+  --bg:#0b1d30; --paper:#122b45; --ink:#eef4f9; --soft:#a9bfd1; --line:#244766; --tint:#163656;
+  --accent:#FFA62B; --accent-ink:#12304f; --accent-text:#ffbf66; --accent-soft:#3a2b14;
+  --check:#6fd3a6; --check-soft:#123a2c; --story:#8fd0f2; --story-soft:#163656;
+  --warn:#f39a84; --warn-soft:#3f2420; --frame:#000;
+  --brand:#1596D2; --brand2:#12477D;
+  --c1:#163656;--i1:#a9dcf6; --c2:#123c5c;--i2:#8fd0f2; --c3:#3a2b14;--i3:#ffc678;
+  --c4:#123a2c;--i4:#86dbb3; --c5:#1f3147;--i5:#f39a84; --c6:#352b14;--i6:#f2cf7c}
+body{font-family:var(--f-body);font-weight:400}
+h1,h2,h3,h4{font-family:var(--f-head);font-weight:700;letter-spacing:0}
+body{word-spacing:.06em}
+.card h3,.big,.tile b,.rung h4,.rc h4,.appbar .ttl,details.ex summary{font-weight:700}
+.card p,.hello p,.muted,small{font-weight:400}
+:focus-visible{outline:3px solid var(--blue)}
+/* knoppen: oranje vlak, donkerblauwe letters */
+.primary{background:var(--orange);color:var(--accent-ink);font-weight:700;box-shadow:0 4px 12px rgba(255,166,43,.30)}
+.primary:hover{background:#ffb347}
+.speak{background:var(--navy);color:#fff}
+:root[data-theme="dark"] .speak{background:var(--blue);color:#06213a}
+.speak[aria-pressed="true"]{background:var(--orange);color:var(--accent-ink)}
+.ghost{background:var(--softblue);color:var(--navy)}
+.next{background:linear-gradient(135deg,#12477D,#1a6aa8);color:#fff}
+.toast{background:var(--navy);color:#fff}
+.greet{color:#0e75ad!important}
+:root[data-theme="dark"] .greet{color:#5cc0ee!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .greet{color:#5cc0ee!important}}
+.steps i.on{background:var(--orange)}
+.rung .tag,.rc .tag{color:var(--accent-text)}
+.rc.here{box-shadow:0 0 0 3px var(--orange)}
+.rc.here .n,.rung.here .n{background:var(--orange);color:var(--accent-ink)}
+.st-wacht{color:var(--accent-text)}
+.big.sel{box-shadow:0 0 0 3px var(--orange)}
+.check input,.leesr input{accent-color:var(--navy)}
+/* zachte, koele schaduwen in plaats van warm bruin */
+.card,.big,.row{box-shadow:0 1px 0 var(--line),0 4px 14px rgba(18,71,125,.07)}
+.tile{box-shadow:0 4px 14px rgba(18,71,125,.08)}
+.nav{box-shadow:0 -4px 18px rgba(18,71,125,.08)}
+.nav button.on,.nav button:nth-child(2).on,.nav button:nth-child(3).on,.nav button:nth-child(4).on{background:var(--softblue);color:var(--navy)}
+.nav button.on::after{content:"";display:block;width:18px;height:3px;border-radius:2px;background:var(--orange);margin-top:2px}
+:root[data-theme="dark"] .nav button.on{background:var(--tint);color:#fff}
+/* tegels op de startpagina: rustig blauw met af en toe warm oranje */
+.tile:nth-child(6n+1),.tile:nth-child(6n+4){background:var(--c1)!important}
+.tile:nth-child(6n+2),.tile:nth-child(6n+5){background:var(--c2)!important}
+.tile:nth-child(6n+3),.tile:nth-child(6n+6){background:var(--c3)!important}
+.tile svg{stroke:var(--i1)}
+.tip{background:var(--c3)}
+.tiplbl{color:var(--i3)}
+.voortgang{background:linear-gradient(135deg,var(--softblue),#fff1dc)}
+.vbar i{background:linear-gradient(90deg,var(--blue),var(--orange))}
+/* welkom en startfoto: donkerblauw in plaats van paars */
+.welkom,.startfoto{background:#0f2f52}
+.welkom-tekst p{color:#dbe9f5}
+.startfoto-in .kidbar{background:rgba(15,47,82,.75)}
+.startfoto-in .kidbar .muted{color:#dbe9f5}
+/* makkelijk lezen */
+.leesp{box-shadow:0 0 0 2px var(--blue)}
+.leesblok{background:var(--softblue);color:var(--navy)}
+button.woord{border-bottom-color:var(--blue)}
+.uitleg{background:#fff6e8;border-left-color:var(--orange)}
+.hwchg{color:var(--accent-text)}
+/* pincode */
+.pindots span{box-shadow:inset 0 0 0 2px var(--navy)}
+.pindots span.on{background:var(--navy)}
+.keys button{background:var(--softblue);color:var(--navy)}
+.keys button:active{background:var(--navy);color:#fff}
+.linkbtn,.owlsay{color:var(--navy)}
+/* papier en afdrukken in navy */
+.paper h2.pa-part{color:#12477D;border-bottom-color:#12477D}
+@media print{
+  #printarea{font-family:"Plus Jakarta Sans",Arial,sans-serif}
+  #printarea .pa-head{border-bottom-color:#12477D}
+  #printarea .pa-brand{color:#12477D}
+  #printarea h2.pa-part{color:#12477D;border-bottom-color:#12477D}
+}
+/* beeldmerk naast de naam bovenin */
+.appbar .ttl.merk{display:flex;align-items:center;gap:8px;color:var(--navy);font-size:15px;white-space:nowrap;-webkit-line-clamp:unset;overflow:visible}
+.appbar .ttl.merk::before{content:"";width:26px;height:26px;flex:none;background:url(../img/merk.png) center/contain no-repeat}
+:root[data-theme="dark"] .appbar .ttl.merk{color:#fff}
+:root[data-theme="dark"] .appbar .ttl.merk::before{background-image:url(../img/merk-wit.png)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .appbar .ttl.merk{color:#fff}:root:not([data-theme="light"]) .appbar .ttl.merk::before{background-image:url(../img/merk-wit.png)}}
+/* opstartbeeld: logo op zacht blauw, de weg tekent zich */
+.splash{background:var(--softblue)}
+.splash .sp-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+.splash .sp-merk{position:relative;width:min(52vw,210px);aspect-ratio:400/343}
+.splash .sp-merk img{position:absolute;inset:0;width:100%;height:100%}
+.splash .sp-weg{clip-path:inset(0 100% 0 0);animation:spWeg 1.1s cubic-bezier(.3,.7,.3,1) .15s forwards}
+@keyframes spWeg{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
+.splash .sp-fig{opacity:0;transform:translateY(12px) scale(.94);transform-origin:50% 100%;animation:spFig .6s cubic-bezier(.3,1.4,.5,1) 1s forwards}
+@keyframes spFig{to{opacity:1;transform:none}}
+.splash .donker{display:none}
+:root[data-theme="dark"] .splash .licht{display:none}:root[data-theme="dark"] .splash .donker{display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .splash .licht{display:none}:root:not([data-theme="light"]) .splash .donker{display:block}}
+.splash .sp-naam{font:800 30px/1.1 var(--f-head);color:var(--navy);letter-spacing:-.01em}
+.splash .sp-naam span{display:block;color:#0e75ad}
+.splash .sp-zin{font:600 16px/1.4 var(--f-head);color:var(--textdark);max-width:16em}
+.splash .sp-streep{display:block;width:110px;height:4px;border-radius:2px;background:var(--orange);margin:2px auto 0}
+.splash .sp-p{opacity:0;transform:translateY(8px);animation:spBord .5s ease-out forwards}
+.splash .sp-p1{animation-delay:.7s}.splash .sp-p2{animation-delay:1s}
+.splash .sp-t{opacity:0;animation:spIn .6s ease 1.45s forwards}
+@media (prefers-reduced-motion:reduce){.splash .sp-weg,.splash .sp-fig,.splash .sp-t{animation:none;opacity:1;transform:none;clip-path:none}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .splash{background:#0b1d30}:root:not([data-theme="light"]) .splash .sp-naam{color:#fff}:root:not([data-theme="light"]) .splash .sp-zin{color:#dbe9f5}}
+:root[data-theme="dark"] .splash{background:#0b1d30}:root[data-theme="dark"] .splash .sp-naam{color:#fff}:root[data-theme="dark"] .splash .sp-zin{color:#dbe9f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .splash .sp-p1 path{stroke:#fff}:root:not([data-theme="light"]) .splash .sp-p1 circle{fill:#fff}}
+:root[data-theme="dark"] .splash .sp-p1 path{stroke:#fff}:root[data-theme="dark"] .splash .sp-p1 circle{fill:#fff}
+:root[data-theme="dark"] .tile svg{background:rgba(255,255,255,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tile svg{background:rgba(255,255,255,.12)}:root:not([data-theme="light"]) .nav button.on{background:var(--tint);color:#fff}:root:not([data-theme="light"]) .appbar .ttl.merk{color:#fff}}
+:root[data-theme="dark"] .splash .sp-naam span{color:#5cc0ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .splash .sp-naam span{color:#5cc0ee}}
