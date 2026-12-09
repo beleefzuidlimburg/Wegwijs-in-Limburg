@@ -644,3 +644,14 @@ button.woord{border-bottom-color:var(--blue)}
 .kbadd{border:0;width:48px;height:48px;border-radius:50%;background:var(--paper);color:var(--navy);display:grid;place-items:center;box-shadow:0 0 0 1px var(--line),0 4px 14px rgba(0,0,0,.14)}
 :root[data-theme="dark"] .kbk.on{background:var(--blue)}:root[data-theme="dark"] .kbk.on .kbname,:root[data-theme="dark"] .kbed{color:#06213a}:root[data-theme="dark"] .kbadd{color:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kbk.on{background:var(--blue)}:root:not([data-theme="light"]) .kbk.on .kbname,:root:not([data-theme="light"]) .kbed{color:#06213a}:root:not([data-theme="light"]) .kbadd{color:#fff}}
+/* ---------- rustige welkomstplaat (dec 2026): licht = zacht blauw met donkerblauwe tekst ---------- */
+.welkom,.startfoto{background:var(--softblue)}
+.welkom-tekst{color:var(--navy)}
+.welkom-tekst h2,.welkom-tekst p.welkom-zin{color:var(--navy)}
+.welkom-tekst p{color:var(--textdark)}
+:root[data-theme="dark"] .welkom,:root[data-theme="dark"] .startfoto{background:#0f2f52}
+:root[data-theme="dark"] .welkom-tekst h2,:root[data-theme="dark"] .welkom-tekst p.welkom-zin{color:#fff}
+:root[data-theme="dark"] .welkom-tekst p{color:#dbe9f5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .welkom,:root:not([data-theme="light"]) .startfoto{background:#0f2f52}:root:not([data-theme="light"]) .welkom-tekst h2,:root:not([data-theme="light"]) .welkom-tekst p.welkom-zin{color:#fff}:root:not([data-theme="light"]) .welkom-tekst p{color:#dbe9f5}}
+.welkom-tekst{margin-top:-16px}
+.welkom picture,.startfoto picture{display:block}
