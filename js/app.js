@@ -93,11 +93,11 @@ const ICON = {
   huiswerk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg>',
   geld:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5a4 4 0 1 0 0 7"/><path d="M7 11h6M7 13.5h6"/></svg>'
 };
-const TAB_OF = {afdruk:"dossier",huiswerk:"huiswerk",notes:"dossier",media:"dossier",sterk:"dossier",dag:"dossier",schoolhulp:"route",jb:"route",scheid:"route",geld:"start",aanmelden:"start",start:"start",flow:"start",route:"route",regio:"route",train:"route",zorg:"route",hb:"route",topics:"route",rechten:"route",school:"route",gezond:"route",testen:"route",dossier:"dossier",gesprek:"dossier",brief:"dossier",privacy:"dossier",samen:"samen",deel:"samen"};
+const TAB_OF = {afdruk:"dossier",huiswerk:"huiswerk",notes:"dossier",media:"dossier",sterk:"dossier",dag:"dossier",schoolhulp:"route",jb:"route",scheid:"route",geld:"start",aanmelden:"start",start:"start",flow:"start",route:"route",regio:"route",train:"route",zorg:"route",hb:"route",topics:"route",rechten:"route",school:"route",gezond:"route",vrij:"route",testen:"route",dossier:"dossier",gesprek:"dossier",brief:"dossier",privacy:"dossier",samen:"samen",deel:"samen"};
 const ROOT = ["start","route","dossier","huiswerk"];
 function title(){
   if(S.view==="flow") return ["","Vertel het","Even op een rij","Jouw mogelijke route","Wat wil je nu doen?"][S.step];
-  return {afdruk:"Delen of afdrukken",start:"Wegwijs in Limburg",route:"Mijn route",regio:"Hulp in mijn regio",rechten:"Mijn rechten",school:"Hoe werkt school?",gezond:"Gezondheid en school",testen:"Onderzoeken uitgelegd",train:"Trainingen",zorg:"Hulp dichtbij",hb:"Hoogbegaafdheid",topics:"Onderwerpen",geld:"Wie betaalt wat?",jb:"Jeugdbescherming",scheid:"Als ouders uit elkaar gaan",schoolhulp:"Samen met school",dag:"Dagcheck",sterk:"Sterke kanten",media:"Foto's en filmpjes",notes:"Mijn aantekeningen",aanmelden:"Aanmelden op school",huiswerk:"Leren thuis",dossier:"Mijn dossier",gesprek:"Gesprek voorbereiden",brief:"Brief opstellen",privacy:"Jouw gegevens",samen:"Ervaringen",deel:"Deel je ervaring"}[S.view];
+  return {afdruk:"Delen of afdrukken",start:"Wegwijs in Limburg",route:"Mijn route",regio:"Hulp in mijn regio",rechten:"Mijn rechten",school:"Hoe werkt school?",gezond:"Gezondheid en school",vrij:"Vrije tijd en plezier",testen:"Onderzoeken uitgelegd",train:"Trainingen",zorg:"Hulp dichtbij",hb:"Hoogbegaafdheid",topics:"Onderwerpen",geld:"Wie betaalt wat?",jb:"Jeugdbescherming",scheid:"Als ouders uit elkaar gaan",schoolhulp:"Samen met school",dag:"Dagcheck",sterk:"Sterke kanten",media:"Foto's en filmpjes",notes:"Mijn aantekeningen",aanmelden:"Aanmelden op school",huiswerk:"Leren thuis",dossier:"Mijn dossier",gesprek:"Gesprek voorbereiden",brief:"Brief opstellen",privacy:"Jouw gegevens",samen:"Ervaringen",deel:"Deel je ervaring"}[S.view];
 }
 
 function goAlias(v){if(v==="dag"||v==="sterk"){S.dt2=v;return "dossier"}if(v==="media"){S.dt2="notes";return "dossier"}return v}
@@ -119,6 +119,34 @@ function dayPattern(){const c={o:0,s:0,a:0};let n=0;for(let i=0;i<7;i++){const x
   const hi=DPARTS.filter(([k])=>c[k]>=3);
   if(!n)return "";
   return hi.length?`<div class="note">Afgelopen 7 dagen: ${hi.map(([k,t])=>`<b>${t.toLowerCase()}</b> was ${c[k]} keer moeilijk`).join(" en ")}. Misschien iets om te bespreken, bijvoorbeeld met de leerkracht of de intern begeleider. Neem dit overzicht mee.</div>`:`<div class="note">Afgelopen 7 dagen: ${n} ${n===1?"dag":"dagen"} ingevuld. Geen deel van de dag springt eruit.</div>`}
+/* ---------- Loopt je kind vast? Even iets anders doen ---------- */
+const RUST_IDEE=[["Tekenen of kleuren","Teken hoe vandaag was, of wat je voelt."],["Puzzelen","Een puzzel geeft rust in het hoofd."],["Kleien of knutselen","Iets met je handen maken."],["Bouwen","Met blokken of bouwsteentjes."],["Muziek","Samen luisteren, zingen of trommelen."],["Even naar buiten","Een rondje lopen, fietsen of springen."],["Iets opschrijven","Voor oudere kinderen: een paar woorden in een schriftje."]];
+function tekenBlok(){
+  return `<details class="ex teken"${S.tekenOpen?" open":""}><summary>Loopt je kind vast? Even iets anders doen</summary><div class="in">
+    <span class="badge b-warn">Nog niet nagekeken door een deskundige</span>
+    <p>Soms loopt je kind vast. Het is boos, verdrietig of moe, en praten lukt niet. Dan helpt het vaak om even iets anders te doen. Je kind hoeft niets uit te leggen.</p>
+    <h4>Wat kan je kind doen?</h4>
+    <ul class="hwl">${RUST_IDEE.map(([b,x])=>`<li><b>${b}.</b> ${x}</li>`).join("")}</ul>
+    <p>Kies wat je kind fijn vindt. Bij elk kind werkt iets anders. Probeer het een paar keer.</p>
+    <h4>Zo kun je het doen</h4>
+    <ul class="hwl">
+      <li><b>Bied het rustig aan.</b> Zeg bijvoorbeeld: “Zullen we even puzzelen?” of “Wil je tekenen hoe vandaag was?”</li>
+      <li><b>Doe zelf mee.</b> Dan voelt het niet als een opdracht.</li>
+      <li><b>Het hoeft niet goed of mooi.</b> Het gaat om de rust, niet om het resultaat.</li>
+      <li><b>Praten mag, maar hoeft niet.</b> Vaak komt het verhaal vanzelf, tijdens het doen.</li>
+      <li><b>Heeft je kind iets getekend?</b> Vraag: “Wil je iets vertellen over je tekening?” Raad niet wat het betekent. Laat je kind het zelf vertellen.</li>
+    </ul>
+    <h4>Bewaar wat je kind maakte</h4>
+    <p>Maak een foto van de tekening of het knutselwerk. Schrijf erbij wat je kind vertelde. Dan zie je later hoe het ging. Vraag je kind eerst of het goed is.</p>
+    <button class="ghost" data-tekenfoto>Bewaar een foto</button>
+    <p class="sheet-note">ⓘ Dit is geen test. Uit een tekening kun je niet aflezen wat er met je kind is. Maak je je zorgen? Praat erover met de leerkracht.</p>
+  </div></details>`;
+}
+function tekenKaart(){
+  return `<div class="card" style="background:var(--c3)"><h3>Loopt je kind vast?</h3><p>Lukt praten niet meer? Stop met het huiswerk. Doe even iets anders: tekenen, puzzelen, kleien of even naar buiten. Dat geeft vaak rust.</p>
+    <button class="chip" style="margin-top:10px" data-tekenuitleg>Meer ideeën</button></div>`;
+}
+
 function vDag(){
   const k=dayKey(0), d=S.days[k]||{};
   const rows=[...Array(14)].map((_,i)=>dayKey(i)).filter(x=>S.days[x]);
@@ -126,6 +154,7 @@ function vDag(){
   ${DPARTS.map(([p,t,sub],i)=>`<div class="card" style="background:var(--c${[1,4,6][i]})"><h3>${t}</h3><p class="muted" style="margin-top:2px">${sub}</p><div class="chips" style="margin-top:10px">${MOODS.map(([m,mt])=>`<button class="chip mood mood-${m}${d[p]===m?" on":""}" data-mood="${p}:${m}">${mt}</button>`).join("")}</div></div>`).join("")}
   <div class="card qa"><label for="dagtxt">Wil je iets opschrijven?</label><div class="hint">Eén zin is genoeg. Wat viel je op?</div><input class="input" id="dagtxt" value="${esc(d.t||"")}" placeholder="Bijvoorbeeld: Moe na school, wilde niet praten."></div>
   <button class="primary" data-savedag>Bewaar vandaag</button>
+  ${tekenBlok()}
   <h3>De afgelopen twee weken</h3>
   ${Object.values(S.days).some(x=>x.ex)?`<div class="sheet-note"><span class="badge b-ex">Voorbeeld</span> Dit zijn voorbeelden. <button class="chip" data-clearexdag>Haal weg</button></div>`:""}
   ${dayPattern()}
@@ -148,7 +177,7 @@ function vSterk(){
   <div class="card" style="background:var(--c4)"><h3>Kleine stapjes vooruit</h3><p class="muted">Ook een klein stapje telt. Bijvoorbeeld: zei vandaag hallo tegen de juf.</p>
     <div style="display:flex;gap:8px;margin-top:10px"><input class="input" id="stapnew" placeholder="Wat ging er beter?"><button class="ghost" data-addstap>Bewaar</button></div>
     ${st.stappen.length?`<div class="list" style="margin-top:12px">${[...st.stappen].reverse().map(x=>`<div class="row"><span><small>${fmt(x.date)}</small><b>${esc(x.text)}</b></span></div>`).join("")}</div>`:`<p class="muted" style="margin-top:10px">Nog niets opgeschreven. Begin gerust klein.</p>`}</div>
-  ${""}
+  ${leukCard()}
   <p class="sheet-note">ⓘ Dit komt ook in Mijn verhaal. Zo begint elk gesprek met wat goed gaat.</p>`;
 }
 const pinHash=v=>{let h=5381;for(const c of "wws:"+v)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36)};
@@ -256,7 +285,8 @@ function vMedia(){
   ${S.mediaAdd?`<div class="card" style="display:flex;flex-direction:column;gap:8px"><h3>Nieuwe foto of filmpje</h3>
      <input class="input" type="file" id="m_file" accept="image/*,video/*">
      <label class="muted" for="m_date">Datum</label><input class="input" type="date" id="m_date" value="${today()}">
-     <input class="input" id="m_text" placeholder="Wat zie je hier? Bijvoorbeeld: zo gaat het bij het aankleden">
+     ${S.mediaTek?`<p class="muted" style="margin:0">Maak een foto van wat je kind maakte, of kies er een uit je foto's.</p>`:""}
+     <input class="input" id="m_text" value="${S.mediaTek?"Gemaakt toen het lastig was: ":""}" placeholder="Wat zie je hier? Bijvoorbeeld: zo gaat het bij het aankleden">
      <div class="chips"><button class="primary" style="width:auto" data-msave>Bewaar</button><button class="chip" data-mcancel>Annuleer</button></div></div>`
    :`<button class="primary" data-madd>+ Foto of filmpje toevoegen</button>`}
   ${M.length?`<div class="mgrid">${M.map(m=>`<button class="mitem" data-mview="${m.id}" aria-label="Bekijk ${m.type==="video"?"filmpje":"foto"} van ${fmt(m.date)}">${m.type==="video"?`<video src="${m.url}" muted preload="metadata"></video><span class="mplay">▶</span>`:`<img src="${m.url}" alt="">`}<small>${fmt(m.date)}</small></button>`).join("")}</div>`:`<p class="muted">Nog geen foto's of filmpjes.</p>`}
@@ -280,7 +310,7 @@ function printWhat(k){
   if(k==="tijd"){const l=[...S.dos].sort((a,b)=>a.date.localeCompare(b.date));
     return printOut("Mijn dossier: tijdlijn",l.length?`<table><thead><tr><th>Datum</th><th>Soort</th><th>Wat er gebeurde</th></tr></thead><tbody>${l.map(i=>`<tr><td>${fmt(i.date)}</td><td>${TYPES[i.type]||""}</td><td>${pTxt(i.text)}</td></tr>`).join("")}</tbody></table>`:"<p>Nog niets opgeschreven. Begin gerust klein.</p>")}
   if(k==="geprobeerd")return printOut("Wat is al geprobeerd?",S.tries.length?`<table><thead><tr><th>Datum</th><th>Aan wie</th><th>Wat gevraagd</th><th>Antwoord</th></tr></thead><tbody>${S.tries.map(t=>`<tr><td>${fmt(t.date)}</td><td>${esc(t.wie)}</td><td>${esc(t.wat)}</td><td>${esc(t.reactie||"wacht op antwoord")}</td></tr>`).join("")}</tbody></table>`:"<p>Nog niets ingevuld.</p>");
-  if(k==="sterk")return printOut("Sterke kanten",`<h2>Waar is mijn kind goed in?</h2><p>${S.strong.sterk.map(esc).join(", ")||"Nog niets ingevuld."}</p><h2>Kleine stapjes vooruit</h2>${S.strong.stappen.length?`<ul>${S.strong.stappen.map(x=>`<li>${fmt(x.date)}: ${esc(x.text)}</li>`).join("")}</ul>`:"<p>Nog niets opgeschreven. Begin gerust klein.</p>"}`);
+  if(k==="sterk")return printOut("Sterke kanten",`<h2>Waar is mijn kind goed in?</h2><p>${S.strong.sterk.map(esc).join(", ")||"Nog niets ingevuld."}</p>${(S.strong.leuk||[]).length?`<h2>Wat vindt mijn kind leuk?</h2><p>${S.strong.leuk.map(esc).join(", ")}</p>`:""}<h2>Kleine stapjes vooruit</h2>${S.strong.stappen.length?`<ul>${S.strong.stappen.map(x=>`<li>${fmt(x.date)}: ${esc(x.text)}</li>`).join("")}</ul>`:"<p>Nog niets opgeschreven. Begin gerust klein.</p>"}`);
   if(k==="dag"){const L=Object.keys(S.days).sort();const nm=v=>v?MOODS.find(m=>m[0]===v)[1]:"";return printOut("Dagcheck",`<table><thead><tr><th>Datum</th><th>Ochtend</th><th>School</th><th>Avond</th><th>Opgeschreven</th></tr></thead><tbody>${L.map(x=>{const v=S.days[x];return `<tr><td>${fmt(x)}</td><td>${nm(v.o)}</td><td>${nm(v.s)}</td><td>${nm(v.a)}</td><td>${esc(v.t||"")}</td></tr>`}).join("")}</tbody></table>`)}
   if(k==="hw"){const wk=hwWeek(S.hwoff||0);return printOut("Planning van "+(S.nick||"mijn kind")+", "+hwWkLabel(wk),hwPrintHtml(wk))}
   if(k==="verhaal"){const t=document.getElementById("verhaaltxt");return printOut("Mijn verhaal",`<div class="pa-text">${pTxt(t?t.value:makeStory())}</div>`)}
@@ -432,6 +462,7 @@ function vStart(){
   <div class="card tip"><span class="tiplbl">Tip voor vandaag</span><p>${tipToday()}</p></div>
   <div class="card"><h3>Liever eerst met iemand praten?</h3><p>Het ouder- en jeugdsteunpunt in jouw regio luistert gratis. Het hoort niet bij de school.</p><button class="ghost" style="margin-top:10px" data-go="regio">Vind jouw steunpunt</button></div>
   <button class="row" data-go="zorg"><span><b>Waar vind je hulp?</b><small>Ook buiten de huisarts: GGD, wijkteam, logopedist, kindercoach</small></span><span>›</span></button>
+  <button class="row" data-go="vrij"><span><b>Vrije tijd en plezier</b><small>Sport, muziek, scouting: iets wat je kind zelf leuk vindt</small></span><span>›</span></button>
   <button class="row" data-go="scheid"><span><b>Als ouders uit elkaar gaan</b><small>Wat je aan school vertelt, en hulp voor je kind</small></span><span>›</span></button>
   <p class="sheet-note">ⓘ Wegwijs in Limburg stelt geen diagnose en geeft geen medisch advies. We helpen je de weg te vinden.</p>
   <p class="muted" style="text-align:center;font-size:13px;margin:18px 0 6px">© 2026 T B. Alle rechten voorbehouden.</p>`;
@@ -492,7 +523,8 @@ function vRoute(){
     <button class="row" data-go="topics"><span><b>ADHD, autisme, dyslexie en meer</b><small>Wat het is, en wat je de leerkracht kunt vragen</small></span><span>›</span></button>
     <button class="row" data-go="hb"><span><b>Hoogbegaafdheid</b><small>Uitleg en hulp in Limburg</small></span><span>›</span></button>
     <button class="row" data-go="testen"><span><b>Onderzoeken uitgelegd</b><small>Wat een uitslag wel en niet zegt</small></span><span>›</span></button>
-    <button class="row" data-go="train"><span><b>Trainingen voor je kind</b><small>Weerbaar worden, faalangst</small></span><span>›</span></button></div></div>`;
+    <button class="row" data-go="train"><span><b>Trainingen voor je kind</b><small>Weerbaar worden, faalangst</small></span><span>›</span></button>
+    <button class="row" data-go="vrij"><span><b>Vrije tijd en plezier</b><small>Sport, muziek, scouting, en hulp als het te duur is</small></span><span>›</span></button></div></div>`;
 }
 function contactBlock(code){
   const x=SWV[code]; if(!x) return "";
@@ -848,6 +880,64 @@ function vScheid(){
   <button class="ghost" style="margin-top:4px" data-jump="dossier:tijd">Schrijf afspraken op in Mijn dossier</button>
   <p class="sheet-note">ⓘ Wegwijs in Limburg stelt geen diagnose en geeft geen juridisch of medisch advies. Bronnen: Nederlands Jeugdinstituut, Ouders &amp; Onderwijs, Rijksoverheid, Villa Pinedo, Jeugdfonds Sport &amp; Cultuur, Leergeld Nederland, Centrum Seksueel Geweld, Provincie Limburg. Websites bekeken op 8 december 2026.</p>`;
 }
+/* ---------- Vrije tijd en plezier ---------- */
+function leukCard(inVrij){
+  const L=S.strong.leuk||[];
+  return `<div class="card" style="background:var(--c3)"><h3>Wat vindt je kind leuk?</h3><p class="muted">Vraag het samen met je kind. Tik aan wat past, of schrijf het zelf.</p>
+    <div class="chips" style="margin-top:10px">${[...new Set([...LEUK_SUG,...L])].map(t=>`<button class="chip${L.includes(t)?" on":""}" data-leuk="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+    <div style="display:flex;gap:8px;margin-top:10px"><input class="input" id="leuknew" placeholder="Zelf iets toevoegen"><button class="ghost" data-addleuk>Voeg toe</button></div>
+    ${inVrij?`<p class="sheet-note" style="margin-top:10px">ⓘ Dit komt ook bij Sterk in je dossier, en in Mijn verhaal.</p>`:`<button class="chip" style="margin-top:10px" data-go="vrij">Ideeën voor vrije tijd en plezier</button>`}</div>`;
+}
+function vVrij(){
+  const D=[
+    ["Samen kiezen",[
+      "Vraag je kind: wat doe je het allerliefst? Waar word je blij van?",
+      "Kijk ook naar de sterke kanten van je kind. Is je kind sportief, muzikaal of creatief? Daar past vaak iets bij.",
+      "Wil je kind liever alleen of samen met anderen? Binnen of buiten? Druk of rustig?",
+      "Het hoeft geen club te zijn. Samen fietsen, tekenen, koken of voetballen op het veldje is ook goed."]],
+    ["Eerst proberen",[
+      "Bij veel clubs mag je kind eerst een paar keer meedoen. Dat heet een proefles. Vraag ernaar.",
+      "Kijk daarna samen terug. Wat vond je leuk? Wil je nog een keer?",
+      "Vindt je kind het niet leuk? Dan mag het stoppen. Probeer gerust iets anders.",
+      "Eén ding dat je kind echt leuk vindt, is beter dan veel dingen tegelijk. Ook rust is belangrijk."]],
+    ["Spannend of druk?",[
+      "Nieuwe kinderen, een drukke zaal of veel geluid kunnen veel zijn. Dat is niet erg. Vaak is er iets aan te doen.",
+      "Ga eerst samen kijken, zonder mee te doen.",
+      "Vraag naar een kleine groep of een rustig tijdstip.",
+      "Vertel de trainer of de leiding wat je kind helpt. Je hoeft niet alles te vertellen.",
+      "Neem een vriendje of vriendinnetje mee.",
+      "Spreek af dat je kind even weg mag als het te veel wordt."],
+      "Mag mijn kind eerst een keer komen kijken? Wat kan mijn kind doen als het even te veel wordt?"],
+    ["Muziek maken in je eigen dorp",[
+      "Veel dorpen en wijken in Limburg hebben een harmonie, fanfare of schutterij. Vaak is er een jeugdorkest of krijgen kinderen les.",
+      "Er zijn ook muziekscholen en cultuurcentra. Daar kun je les nemen in muziek, dans, zang, toneel of tekenen.",
+      "Vraag wat het kost, en of je kind een instrument kan lenen."]]
+  ];
+  return `<div class="hello"><h2>Tijd voor plezier</h2><p>Iets doen wat je kind zelf leuk vindt. Sport, muziek, scouting, tekenen, dansen of iets met dieren. Hier hoeft je kind niets te halen. Het mag gewoon genieten.</p></div>
+  <div class="card" style="background:var(--c1)"><h3>Waarom is dit fijn?</h3>
+    <p>• Je kind kiest zelf. Dat voelt anders dan school.</p>
+    <p>• Je kind kan laten zien waar het goed in is.</p>
+    <p>• Je kind leert andere kinderen kennen, buiten de klas.</p>
+    <p>• Het hoeft niet groot of duur te zijn. Samen een uur naar buiten telt ook.</p></div>
+  ${leukCard(true)}
+  <h3>Stap voor stap</h3>
+  <span class="badge b-warn">Nog niet nagekeken door een deskundige</span>
+  ${D.map(([t,items,vraag],i)=>`<details class="ex"${i===0?" open":""}><summary>${t}</summary><div class="in">${items.map(x=>`<p style="margin:0">• ${x}</p>`).join("")}${vraag?`<div class="say"><b>Dit kun je de trainer vragen</b>${vraag}</div>`:""}</div></details>`).join("")}
+  <h3>Hulp bij meedoen</h3>
+  <div class="card" style="background:var(--c4)"><span class="badge b-check">✓ Website gecontroleerd</span><span class="chkdate">Website bekeken: 8 december 2026</span><h3 style="margin-top:8px">Te duur? Jeugdfonds Sport &amp; Cultuur Limburg</h3>
+    <p>Is er weinig geld? Het Jeugdfonds betaalt de contributie of het lesgeld. Voor sport, dans, muziek, zwemmen en meer. Soms ook spullen, zoals sportkleding. Het geld gaat direct naar de club.</p>
+    <p><b>Hoe vraag je het aan?</b> Vraag de juf of meester, de intern begeleider of het wijkteam om je te helpen. Of vul zelf het formulier in op kieseenclub.nl.</p>
+    <p class="muted">Er zijn regels, bijvoorbeeld over je inkomen. Op de website lees je wat in jouw gemeente geldt. In veel gemeenten helpt ook Stichting Leergeld.</p>
+    ${cBlock("jfsc")}${cBlock("kec")}</div>
+  <div class="card" style="background:var(--c2)"><span class="badge b-check">✓ Website gecontroleerd</span><span class="chkdate">Website bekeken: 8 december 2026</span><h3 style="margin-top:8px">Sporten met een beperking: Uniek Sporten</h3>
+    <p>Heeft je kind een beperking of een langdurige ziekte? Op Uniek Sporten zoek je een sport die past, dicht bij huis. Je kunt ook om advies vragen. Soms kun je een sporthulpmiddel lenen, om eerst uit te proberen.</p>${cBlock("us")}</div>
+  <div class="card" style="background:var(--c6)"><span class="badge b-check">✓ Website gecontroleerd</span><span class="chkdate">Website bekeken: 8 december 2026</span><h3 style="margin-top:8px">Scouting</h3>
+    <p>Bij scouting ben je veel buiten, in een vaste groep. Er zijn ook groepen voor kinderen met een beperking. Zoek een groep bij jou in de buurt.</p>${cBlock("scout")}</div>
+  <div class="card"><span class="badge b-warn">Nog niet nagekeken</span><h3 style="margin-top:8px">Hulp bij kiezen: de buurtsportcoach</h3>
+    <p>Veel gemeenten hebben een buurtsportcoach. Die helpt kinderen een sport of club te vinden die past. Vraag ernaar bij je gemeente, het wijkteam of de gymleraar op school.</p></div>
+  <button class="row" data-go="geld"><span><b>Wie betaalt wat?</b><small>Ook andere hulp als er weinig geld is</small></span><span>›</span></button>
+  <p class="sheet-note">ⓘ Wegwijs in Limburg stelt geen diagnose en geeft geen medisch advies. Bronnen: Jeugdfonds Sport &amp; Cultuur Limburg, Uniek Sporten (Fonds Gehandicaptensport), Scouting Nederland. Websites bekeken op 8 december 2026.</p>`;
+}
 /* ---------- Huiswerk en leren thuis ---------- */
 const HW_DAYS=["Maandag","Dinsdag","Woensdag","Donderdag","Vrijdag","Zaterdag","Zondag"];
 const HW_WAT=["Lezen","Voorlezen","Tafels","Rekenen","Spelling","Woordjes leren","Topografie","Werkblad van school"];
@@ -1047,6 +1137,7 @@ function hwLastig(){
     ["Neem even pauze.","Iets drinken, een rondje lopen. Daarna nog vijf minuten."],
     ["Dreig niet.","Gebruik huiswerk niet als straf. Dan wordt leren iets naars."],
     ["Huilen of schreeuwen? Stop.","Het is het niet waard. Probeer het morgen op een ander moment."]])}</div>
+  ${tekenKaart()}
   <div class="card" style="background:var(--c5)"><h3>Na afloop</h3><p>Zeg iets liefs, ook na een lastig moment. Bijvoorbeeld: “Dat was moeilijk. Fijn dat je het probeerde.” Een knuffel helpt ook.</p></div>
   <div class="next"><div class="lbl">Gaat het vaak mis?</div><h3>Praat erover met de leerkracht</h3><p>Is er bijna elke keer strijd? Huilt je kind, of heeft het buikpijn? Of duurt het veel langer dan de bedoeling? Dat is belangrijk om te weten voor school. Misschien is het te veel of te moeilijk. Samen zoek je een oplossing.</p></div>
   <div class="card"><h3>Dit kun je de leerkracht vragen</h3>${hwVragen()}
@@ -1296,6 +1387,7 @@ function makeStory(){
   L.push(`Gemaakt op ${fmt(today())}${S.school?` · school: ${S.school.n}, ${S.school.p}`:""}`);
   L.push("");
   if(S.strong&&S.strong.sterk.length) L.push(`Waar ${S.nick||"mijn kind"} goed in is: ${S.strong.sterk.join(", ").toLowerCase()}`);
+  if(S.strong&&(S.strong.leuk||[]).length) L.push(`Wat ${S.nick||"mijn kind"} leuk vindt: ${S.strong.leuk.join(", ").toLowerCase()}`);
   if(a.cat) L.push(`Waar het over gaat: ${catName(a.cat)}`);
   if(a.since) L.push(`Sinds wanneer: ${a.since.toLowerCase()}`);
   if(a.verhaal) L.push("", "In mijn eigen woorden:", a.verhaal);
@@ -1363,7 +1455,7 @@ function vPrivacy(){
   </div>
   <p class="muted" style="text-align:center;font-size:13px;margin:18px 0 6px">© 2026 T B. Alle rechten voorbehouden.</p>`;
 }
-const VIEWS={afdruk:vAfdruk,huiswerk:vHuiswerk,notes:vNotes,media:vMedia,sterk:vSterk,dag:vDag,schoolhulp:vSchoolhulp,jb:vJb,scheid:vScheid,aanmelden:vAanmelden,geld:vGeld,topics:vTopics,hb:vHB,zorg:vZorg,train:vTrain,start:vStart,flow:vFlow,route:vRoute,regio:vRegio,rechten:vRechten,school:vSchool,gezond:vGezond,testen:vTesten,dossier:vDossier,gesprek:vGesprek,brief:vBrief,privacy:vPrivacy};
+const VIEWS={afdruk:vAfdruk,huiswerk:vHuiswerk,notes:vNotes,media:vMedia,sterk:vSterk,dag:vDag,schoolhulp:vSchoolhulp,jb:vJb,scheid:vScheid,aanmelden:vAanmelden,geld:vGeld,topics:vTopics,hb:vHB,zorg:vZorg,train:vTrain,start:vStart,flow:vFlow,route:vRoute,regio:vRegio,rechten:vRechten,school:vSchool,gezond:vGezond,vrij:vVrij,testen:vTesten,dossier:vDossier,gesprek:vGesprek,brief:vBrief,privacy:vPrivacy};
 
 function render(){
   if(S.locked){$("#screen").innerHTML=`<div class="appbar"><div class="ttl merk">Wegwijs in Limburg</div></div><div class="body">${vLock()}</div>`;return}
@@ -1436,8 +1528,10 @@ document.addEventListener("click",e=>{
   if("next" in d){S.step++;render();$(".body").scrollTop=0;return}
   if(d.since){S.a.since=d.since;saveA();keepScroll();return}
   if(d.event){S.a.event=d.event;saveA();keepScroll();return}
-  if("madd" in d){S.mediaAdd=true;keepScroll();return}
-  if("mcancel" in d){S.mediaAdd=false;keepScroll();return}
+  if("madd" in d){S.mediaAdd=true;S.mediaTek=false;keepScroll();return}
+  if("mcancel" in d){S.mediaAdd=false;S.mediaTek=false;keepScroll();return}
+  if("tekenfoto" in d){S.mediaAdd=true;S.mediaTek=true;go("media");return}
+  if("tekenuitleg" in d){S.tekenOpen=true;go("dag");setTimeout(()=>{const x=$(".teken");if(x)x.scrollIntoView({block:"start"})},50);return}
   if("msave" in d){const f=$("#m_file").files[0];if(!f){toast("Kies eerst een foto of filmpje");return}if(f.size>200*1024*1024){toast("Dit bestand is te groot");return}
     const o={id:Date.now()+"",kid:CUR,date:$("#m_date").value||today(),text:$("#m_text").value.trim(),type:f.type.startsWith("video")?"video":"foto",blob:f};
     (VC.dk?encRec(o):Promise.resolve(o)).then(r=>MDB.put(r)).then(()=>{S.mediaAdd=false;S.media=null;toast("Bewaard op je telefoon");loadMedia()}).catch(()=>toast("Bewaren lukt niet in deze browser"));return}
@@ -1462,6 +1556,8 @@ document.addEventListener("click",e=>{
   if("lock" in d){lockNow().then(()=>{S.locked=true;S.forgot=false;S.pad={mode:"unlock",val:""};S.view="start";S.hist=[];render()});return}
   if(d.sterk){const a=S.strong.sterk;S.strong.sterk=a.includes(d.sterk)?a.filter(x=>x!==d.sterk):[...a,d.sterk];store.set("strong",S.strong);keepScroll();return}
   if("addsterk" in d){const v=$("#sterknew").value.trim();if(!v)return;if(!S.strong.sterk.includes(v))S.strong.sterk.push(v);store.set("strong",S.strong);keepScroll();return}
+  if(d.leuk){const a=S.strong.leuk||[];S.strong.leuk=a.includes(d.leuk)?a.filter(x=>x!==d.leuk):[...a,d.leuk];store.set("strong",S.strong);keepScroll();return}
+  if("addleuk" in d){const v=$("#leuknew").value.trim();if(!v)return;S.strong.leuk=S.strong.leuk||[];if(!S.strong.leuk.includes(v))S.strong.leuk.push(v);store.set("strong",S.strong);keepScroll();return}
   if("addstap" in d){const v=$("#stapnew").value.trim();if(!v){toast("Schrijf eerst wat er beter ging");return}S.strong.stappen.push({date:today(),text:v});store.set("strong",S.strong);keepScroll();toast("Mooi! Bewaard.");return}
   if(d.reqfor){S.reqFor=d.reqfor;keepScroll();return}
   if("cancelreq" in d){S.reqFor=null;keepScroll();return}

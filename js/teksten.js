@@ -92,10 +92,13 @@ const TIPS=[
  "Vertel je kind wat er gaat gebeuren. Duidelijkheid geeft rust.",
  "Jij kent je kind het best. Jouw blik is belangrijk in elk gesprek.",
  "Je mag iemand meenemen naar een gesprek. Dat mag altijd.",
- "Kijk eens terug bij Sterke kanten. Wat gaat er al beter dan een maand geleden?"
+ "Kijk eens terug bij Sterke kanten. Wat gaat er al beter dan een maand geleden?",
+ "Loopt je kind vast en lukt praten niet? Doe even iets anders samen: tekenen, puzzelen of naar buiten."
 ];
 
 /* ---------- Voorbeelden bij "Waar is je kind sterk in?" ---------- */
+/* ---------- Vrije tijd: wat vindt je kind leuk? (keuzes) ---------- */
+const LEUK_SUG=["Voetbal","Zwemmen","Dansen","Turnen","Judo","Paardrijden","Fietsen","Scouting","Muziek maken","Zingen","Toneel","Tekenen","Knutselen","Bouwen","Koken","Lezen","Dieren","Buiten spelen","Natuur","Spelletjes"];
 const STRONG_SUG=["Behulpzaam","Grappig","Creatief","Doorzetter","Lief voor dieren","Goed in bouwen","Sportief","Muzikaal","Eerlijk","Nieuwsgierig","Zorgzaam","Goed in tekenen"];
 
 /* ---------- Trainingen voor je kind ---------- */
@@ -132,19 +135,28 @@ const TOPICS=[
   ["ADHD","Aandachtstekortstoornis met hyperactiviteit","Een kind kan de aandacht moeilijk ergens bij houden. Het beweegt veel en doet dingen snel, zonder na te denken.",
    "Snel afgeleid, niet stil kunnen zitten, door anderen heen praten, spullen kwijt, veel ruzie of boosheid.",
    ["Hoe gaat het met de aandacht en het stilzitten in de klas?","Wat helpt al in de klas, bijvoorbeeld een vaste plek of korte opdrachten?","Is het zinvol om dit verder te laten onderzoeken?"],
-   "Onderzoek gebeurt door een psycholoog of kinderpsychiater, met een verwijzing van huisarts, jeugdarts of wijkteam. Over medicijnen beslist alleen een arts, samen met jou.",["train","zorg"]],
+   "Denk je aan onderzoek? Bespreek het eerst met de leerkracht. Samen kijk je wat de volgende stap is.",["train","zorg"],
+   {thuis:["Vaste tijden voor opstaan, eten en naar bed.","Eén korte opdracht tegelijk. Kijk je kind aan.","Een lijstje met plaatjes voor de ochtend of voor huiswerk.","Minder afleiding: telefoon weg, tafel leeg.","Even bewegen tussendoor helpt.","Zeg vaker wat goed gaat dan wat fout gaat."],
+    bron:"Nederlands Jeugdinstituut (tips voor ouders)",
+    lees:[["Thuisarts: ADHD bij kinderen","https://www.thuisarts.nl/adhd-bij-kinderen"],["Nederlands Jeugdinstituut: ADHD","https://www.nji.nl/adhd"],["Balans, vereniging voor ouders","https://balansdigitaal.nl"]]}],
   ["ADD","Aandachtstekort zonder hyperactiviteit","Lijkt op ADHD, maar zonder het drukke gedrag. Het kind is vooral dromerig en snel afgeleid.",
    "Wegdromen, opdrachten niet afmaken, traag op gang komen, stil en makkelijk over het hoofd gezien.",
    ["Ziet u dat mijn kind vaak wegdroomt of niet klaar komt?","Hoe kunnen we zorgen dat het niet ongemerkt achterraakt?","Is het zinvol om dit verder te laten onderzoeken?"],
-   "Net als bij ADHD: onderzoek via een psycholoog of kinderpsychiater, met een verwijzing. Officieel valt het onder ADHD.",["zorg"]],
+   "Denk je aan onderzoek? Bespreek het eerst met de leerkracht. Samen kijk je wat de volgende stap is. ADD is een vorm van ADHD. Bij ADHD vind je tips voor thuis.",["zorg"]],
   ["Autisme","Autismespectrumstoornis","Een kind neemt de wereld anders waar. Contact met anderen, veranderingen en drukte kunnen moeilijk zijn.",
    "Moeite met veranderingen, snel overprikkeld, letterlijk opvatten, moeite met samen spelen, heel sterke interesses.",
    ["Hoe gaat het met samen spelen en met veranderingen?","Kan mijn kind een rustige plek of een dagschema krijgen?","Is het zinvol om dit verder te laten onderzoeken?"],
-   "Onderzoek door een psycholoog of kinderpsychiater, met een verwijzing. Na een diagnose kan school extra hulp vragen bij het samenwerkingsverband. Heeft je kind veel last van prikkels, zoals geluid of drukte? Een ergotherapeut kan helpen. Die kun je zelf bellen.",["zorg","train"]],
+   "Denk je aan onderzoek? Bespreek het eerst met de leerkracht. Samen kijk je wat de volgende stap is. Heeft je kind veel last van prikkels, zoals geluid of drukte? Een ergotherapeut kan helpen. Die kun je zelf bellen.",["zorg","train"],
+   {thuis:["Let op wat lastig is. Is je kind ineens bang of boos? Dan zit er vaak iets dwars.","Vertel op tijd wat er gaat veranderen, en wanneer.","Ook kleine veranderingen kunnen voor je kind groot zijn.","Een dagschema met plaatjes of een timer helpt.","Oordopjes of een koptelefoon helpen bij harde geluiden.","Bewegen helpt tegen spanning.","Vertel familie en school wat lastig is. Dan kunnen zij ook helpen."],
+    bron:"Thuisarts (Mijn kind heeft autisme)",
+    lees:[["Thuisarts: Mijn kind heeft autisme","https://www.thuisarts.nl/autisme/mijn-kind-heeft-autisme"],["Nederlands Jeugdinstituut: Autisme","https://www.nji.nl/autisme"],["Nederlandse Vereniging voor Autisme","https://www.autisme.nl"]]}],
   ["Dyslexie","Een ernstig probleem met lezen en spellen","Lezen en spellen blijven heel moeilijk, ook als het kind extra hulp krijgt. Het zegt niets over hoe slim een kind is.",
    "Heel langzaam lezen, veel fouten bij spellen, letters omdraaien, lezen niet leuk vinden.",
    ["Krijgt mijn kind al extra hulp bij lezen? Hoe vaak, en hoe lang al?","Hoe scoorde mijn kind bij de laatste drie leestoetsen?","Houdt de school een leerlingdossier bij over het lezen?","Komt mijn kind in aanmerking voor onderzoek dat de gemeente betaalt? Wanneer kunnen we dat samen aanvragen?"],
-   "Bij ernstige dyslexie betaalt de gemeente het onderzoek en de behandeling, voor kinderen op de basisschool. Voorwaarde: de school laat met een leerlingdossier zien dat lezen heel ver achterblijft, ook na extra hulp. Hieronder lees je wanneer en hoe je onderzoek aanvraagt.",[],{dys:true}],
+   "Bij ernstige dyslexie betaalt de gemeente het onderzoek en de behandeling, voor kinderen op de basisschool. Voorwaarde: de school laat met een leerlingdossier zien dat lezen heel ver achterblijft, ook na extra hulp. Hieronder lees je wanneer en hoe je onderzoek aanvraagt.",[],{dys:true,
+    thuis:["Lees samen, of om de beurt een stukje.","Kies boeken over iets wat je kind leuk vindt.","Kies makkelijke boeken, die passen bij je kind.","Rustig lezen is beter dan snel raden.","Zeg wat al beter gaat. Vergelijk met vroeger, niet met andere kinderen.","Vraag de leerkracht welke oefeningen passen bij school."],
+    bron:"Nederlands Jeugdinstituut (Als leren lezen lastig is)",
+    lees:[["Nederlands Jeugdinstituut: Als leren lezen lastig is","https://www.nji.nl/kennis/ontwikkeling/kind-6-12-jaar-taal-als-leren-lezen-lastig-is"],["Balans, vereniging voor ouders","https://balansdigitaal.nl"]]}],
   ["Faalangst","Heel erg bang zijn om fouten te maken","Geen ziekte of diagnose, maar het kan een kind flink in de weg zitten.",
    "Buikpijn voor toetsen, niet durven te beginnen, alles perfect willen doen, dichtklappen.",
    ["Merkt u dat mijn kind bang is om fouten te maken?","Kan de school een faalangsttraining geven, of weet u waar dat kan?","Hoe kunnen we toetsen minder spannend maken?"],
@@ -176,6 +188,16 @@ const CONTACT={
   js:{tel:"088 555 10 00",web:"https://www.jeugdstem.nl/"},
   rvdk:{web:"https://www.kinderbescherming.nl/contact-en-adressen"},
   jl:{web:"https://www.juridischloket.nl/"},
+  csg:{tel:"0800 0188",hours:"gratis en anoniem, dag en nacht. Chatten kan via de website",web:"https://centrumseksueelgeweld.nl"},
+  blk:{web:"https://www.limburg.nl/onderwerpen/gezondheid/beweging-limburg/"},
+  lg:{web:"https://www.leergeld.nl"},
+  vp:{web:"https://www.villapinedo.nl"},
+  kies:{web:"https://www.kiesvoorhetkind.nl"},
+  ops:{web:"https://www.rijksoverheid.nl/onderwerpen/scheiden/vraag-en-antwoord/ouderschapsplan"},
+  jfsc:{tel:"06 50 90 45 04",telNote:"ook WhatsApp",hours:"dinsdagochtend, woensdagmiddag en donderdagochtend",mail:"limburg@jeugdfondssportencultuur.nl",web:"https://www.jeugdfondssportencultuur.nl/limburg"},
+  kec:{web:"https://www.kieseenclub.nl"},
+  us:{web:"https://www.unieksporten.nl"},
+  scout:{web:"https://www.scouting.nl"},
   kt:{tel:"0800 0432",hours:"voor kinderen, gratis, elke dag van 11.00 tot 21.00 uur. Ook chatten",web:"https://www.kindertelefoon.nl/"}
 };
 
